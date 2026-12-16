@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -11,6 +12,7 @@ import {
   Target,
 } from "lucide-react";
 import { Brand, PrimaryLink } from "./brand";
+import { CheckoutModal } from "./checkout-modal";
 
 const problems = [
   "Você investe em divulgação, mas não sabe o que transforma isso em clientes.",
@@ -50,6 +52,8 @@ const results = [
 ];
 
 export function HomePage() {
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const openCheckout = () => setCheckoutOpen(true);
   return (
     <main className="home-page">
       <header className="site-header container">
@@ -58,7 +62,7 @@ export function HomePage() {
           <a href="#como-funciona">Como funciona</a>
           <a href="#o-que-voce-recebe">O que você recebe</a>
         </nav>
-        <PrimaryLink>Começar diagnóstico</PrimaryLink>
+        <PrimaryLink onClick={openCheckout}>Começar diagnóstico</PrimaryLink>
       </header>
 
       <section className="hero container">
@@ -74,7 +78,7 @@ export function HomePage() {
             problemas e descobrir o que precisa ser corrigido primeiro.
           </p>
           <div className="hero-actions">
-            <PrimaryLink>Começar meu diagnóstico</PrimaryLink>
+            <PrimaryLink onClick={openCheckout}>Começar meu diagnóstico</PrimaryLink>
             <span className="privacy-note">
               <ShieldCheck size={16} /> Suas respostas ficam neste dispositivo
             </span>
@@ -199,7 +203,7 @@ export function HomePage() {
               O resultado organiza evidências das suas respostas e separa o que já prejudica a
               operação do que representa um risco futuro.
             </p>
-            <PrimaryLink>Iniciar diagnóstico</PrimaryLink>
+            <PrimaryLink onClick={openCheckout}>Iniciar diagnóstico</PrimaryLink>
           </div>
           <div className="deliver-card">
             <div className="deliver-card-head">
@@ -234,13 +238,14 @@ export function HomePage() {
           <h2>Enxergue sua operação com mais clareza.</h2>
           <p>Responda sobre as práticas atuais da sua empresa e receba prioridades organizadas.</p>
         </div>
-        <PrimaryLink>Começar meu diagnóstico</PrimaryLink>
+        <PrimaryLink onClick={openCheckout}>Começar meu diagnóstico</PrimaryLink>
       </section>
       <footer className="site-footer container">
         <Brand compact />
         <span>Diagnóstico de Aquisição Digital</span>
         <span>Resultado baseado em respostas autodeclaradas e parâmetros em calibração.</span>
       </footer>
+      {checkoutOpen && <CheckoutModal onClose={() => setCheckoutOpen(false)} />}
     </main>
   );
 }

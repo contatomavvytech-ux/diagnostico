@@ -20,10 +20,20 @@ export function Brand({ compact = false }: { compact?: boolean }) {
 export function PrimaryLink({
   to = "/diagnostico",
   children,
+  onClick,
 }: {
   to?: "/diagnostico" | "/relatorio";
   children: ReactNode;
+  onClick?: () => void;
 }) {
+  if (onClick)
+    return (
+      <button type="button" className="button button-primary" onClick={onClick}>
+        {children}
+        <ArrowRight size={17} />
+      </button>
+    );
+
   return (
     <Link to={to} className="button button-primary">
       {children}
