@@ -1,0 +1,1453 @@
+{
+  "metadata": {
+    "version": "3.1",
+    "source_file": "diagnostico-aquisicao-digital-v3-1.md",
+    "source_sha256": "44a16c731293a38e8e37ac95c2aa952f943967f7d0684c05b41403fc1990689d",
+    "identifier_policy": "Identificadores de perguntas e testes T1–T10 são originais. IDs de alternativas, textos, regras e perfis são técnicos, baseados em posição na fonte; não são identificadores originais.",
+    "status": "especificação consolidada; motor de referência e suíte de regressão incluídos; validação empírica e aprovação jurídica externas pendentes",
+    "last_decision_update": "2026-12-09",
+    "user_approval_scope": "aprovação global das alterações concedida em 2026-12-09"
+  },
+  "preamble_source": "# Diagnóstico de Aquisição Digital: versão 3.1 (especificação para implementação)\n\nConsolida as 17 decisões aprovadas na auditoria final, sobre a versão 2. Itens marcados com **(novo, para revisão)** são textos redigidos nesta versão e precisam de aprovação antes da implementação.\n\n---\n\n",
+  "source_sections": [
+    {
+      "id": "0",
+      "title": "O que mudou em relação à versão 2",
+      "source_line": 7,
+      "source_markdown": "## 0. O que mudou em relação à versão 2\n\n**Versão 3.1, correções da verificação:** (1) frases próprias para respostas frágeis fora do gargalo (seção 7.4B); (2) linha \"Hoje\" com atenção operacional; (3) regra do passo 3 quando só há atenção; (4) ordem do passo 1 explicitada; (5) combinação de Gestão com Q21 em atenção; (6) risco de origem desconhecida (Q10, \"não sei\"); (7) frase de atenção de Q10 reescrita para ser acionável. A seção 11 traz os testes de aceitação.\n\n**Decisões aplicadas (1 a 17):** todas, com os desvios explicados abaixo.\n\n**Desvios em relação ao que foi aprovado (precisam de ciência):**\n\n1. **Decisão 8 revertida (Q7 volta ao índice).** A decisão 2 exige pelo menos duas perguntas pontuadas por camada. Sem Q7, a camada Oferta operacional fica só com Q9, e uma resposta frágil a daria 100%. Mantive Q7 no índice e criei um bloco de gargalo próprio para ela, o que resolve o problema de texto apontado na decisão 8.\n2. **Decisão 13 substituída (Q18-A removida).** Para aplicar Q18-A independentemente de Q4, seria preciso uma pergunta de roteamento a mais. Em vez disso, Q18 passou a cobrir conversas, propostas e compras não finalizadas. Assim, a mesma pergunta serve a modelos com e sem atendimento humano.\n3. **Decisão 12 respondida pelo padrão.** Você não recebeu recomendação específica nessa decisão. Apliquei: \"não sei\" em Q21 é frágil em qualquer caso. Quem não tem cálculo pode informar uma estimativa, que é atenção.\n\n**Ajustes de consistência que surgiram na consolidação:**\n\n- Q10 ganhou uma pergunta de contagem (Q10a), para aplicar a amostra mínima sem depender de interpretação.\n- Q22 ganhou uma pergunta de volume (Q22a), para aplicar a regra de frequência por volume.\n- A Captação foi dividida em duas camadas de leitura: Captação (Q11 e Q13) e Presença digital (Q14 e Q15). A ordem causal fica Oferta → Captação → Presença → Conversão.\n\n**Total:** 25 perguntas no fluxo completo. Duas delas (Q10a e Q22a) são de contagem, não pontuam.\n\n---\n\n"
+    },
+    {
+      "id": "1",
+      "title": "Instrumento",
+      "source_line": 29,
+      "source_markdown": "## 1. Instrumento\n\n- **Produto:** diagnóstico de aquisição digital, R$ 37. Entrada do ecossistema.\n- **Público:** empresários e prestadores de serviço de qualquer segmento. Não pressupõe site, anúncios, redes sociais ou equipe comercial.\n- **Formato:** alternativas fechadas, sobre comportamentos recentes (últimos três meses, salvo indicação).\n- **Resultado:** duas camadas. O **gargalo operacional** é dano que já acontece. Os **riscos estruturais** são exposições futuras, como dependências e falta de informação.\n- **Limite declarado:** diagnostica práticas e clareza. Não mede resultado financeiro nem o mercado.\n\n---\n\n"
+    },
+    {
+      "id": "3",
+      "title": "Roteamento",
+      "source_line": 246,
+      "source_markdown": "## 3. Roteamento\n\n- **Q4 = quarta opção:** Q16 e Q20 não se aplicam. A Conversão fica com Q17 (peso 2), Q18 (peso 3) e Q19 (peso 3), com peso total 8. Atende o mínimo de duas perguntas pontuadas.\n- **Q5 = terceira opção:** o módulo de presença não se aplica. Captação fica com Q10, Q11, Q12 e Q13.\n- **Q3 = ciclo longo:** Q10 usa janela de seis meses. Q22 aceita \"mensalmente\" como sólido.\n- **Q10a em 1 a 2, ou \"não sei\":** Q10 não pontua. Captação estrutural fica sem leitura.\n- **Q16:** usa a tabela por ciclo (Q3).\n- **Q21:** a interpretação do valor usa Q2.\n- **Q1, Q2, Q5B, Q10a e Q22a:** não pontuam. Afetam texto e regra de amostra ou volume.\n- **\"Não se aplica\"** só existe por roteamento. Não é opção nas perguntas centrais.\n\n---\n\n"
+    },
+    {
+      "id": "4",
+      "title": "Pontuação e classificação",
+      "source_line": 259,
+      "source_markdown": "## 4. Pontuação e classificação\n\n### 4.1 Escala e índice\n\n- **Níveis:** sólido = 0, atenção = 1, frágil = 2.\n- **Índice de cada camada ou subcategoria:** soma de (peso × nível) das perguntas aplicáveis e respondidas, dividida por (2 × soma dos pesos), em porcentagem.\n- **Cálculo em inteiros:** frágil pelo índice quando 5 × soma ≥ 3 × (2 × soma dos pesos). Equivale a 60%.\n- **Pesos:** 3 em Q6, Q10, Q16, Q18, Q19 e Q21. Peso 1 em Q7. Peso 2 nas demais.\n\n### 4.2 Nível de cada camada ou subcategoria\n\n- **Frágil:** há pergunta de peso 3 frágil, ou o índice é de 60% ou mais.\n- **Atenção:** não há frágil pelas regras anteriores, mas há ao menos uma resposta em atenção ou frágil.\n- **Sólido:** todas as respostas são sólidas.\n- **Sem leitura:** menos de duas perguntas pontuadas. Não gera diagnóstico. O resultado diz quais dados faltam.\n\n### 4.3 Camadas e subcategorias\n\n- **Operacional:** Oferta (Q7 e Q9), Captação (Q11 e Q13), Presença digital (Q14 e Q15), Conversão (Q16, Q17, Q18, Q19 e Q20).\n- **Estrutural:** Oferta (Q6 e Q8), Captação (Q10 e Q12), Gestão (Q21 a Q24).\n\n### 4.4 Gargalo operacional principal\n\n- É a primeira camada ou subcategoria, na ordem **Oferta → Captação → Presença → Conversão**, com nível frágil operacional.\n- Gestão não entra nessa camada.\n- A **subcausa** é a pergunta frágil de maior prioridade dentro da camada, na ordem da seção 5.2.\n\n### 4.5 Sintomas\n\n- São frágeis operacionais de camadas a jusante do principal.\n- Recebem a frase de sintoma (seção 7.6). Não têm bloco próprio.\n\n### 4.6 Secundários operacionais\n\n- Até dois frágeis de outra pergunta da mesma camada principal, na ordem de prioridade.\n- Exemplo: se Conversão é o principal pela Q18, uma Q19 frágil aparece como secundário. Se a Q16 também for frágil, ela entra como o segundo secundário.\n\n### 4.7 Riscos estruturais\n\n- Aparecem só quando frágeis. Atenção estrutural nunca é risco.\n- Até dois riscos, por **categoria** (Oferta, Captação ou Gestão).\n- **Ordem:** (1) peso da pergunta frágil de maior peso; (2) índice da categoria; (3) ordem fixa: Oferta, Captação, Gestão.\n- **Subcausa de cada categoria:** Oferta: Q6, depois Q8. Captação: Q10, depois Q12. Gestão: Q21, depois Q23, Q24 e Q22.\n\n### 4.8 Linha \"Hoje\"\n\n- Mostra só o gargalo operacional principal, com seus secundários.\n- Se não houver gargalo operacional, mostra o ponto de atenção operacional mais relevante, com o rótulo \"atenção\".\n- Se não houver nem um nem outro, mostra a frase padrão: \"Não há gargalo operacional nem ponto de atenção operacional relevante nas respostas.\"\n\n### 4.9 Atenção estrutural e lista de pontos de atenção\n\n- **Linha \"Atenção estrutural\":** mostra a atenção estrutural mais relevante, ordenada pelo peso da pergunta e pelo índice.\n- **Lista \"Outros pontos de atenção\":** até três itens, de qualquer camada, que não aparecem em outra linha. Ordem: operacional antes de estrutural; depois, peso da pergunta; depois, ordem de prioridade.\n- Uma resposta frágil que não virou gargalo nem risco usa a frase de atenção da sua pergunta (seção 7.4). Não existe frase separada para frágil.\n\n### 4.10 Inconclusivo\n\n- Uma camada ou subcategoria sem leitura (menos de duas perguntas pontuadas) não gera diagnóstico. O resultado diz o que falta.\n- \"Não sei\" não é inconclusivo. É um achado.\n\n### 4.11 Checagens de consistência\n\nNão alteram a pontuação. Mudam o texto.\n\n- **Q10 com \"não sei de onde vieram\", e Q23 com registro pronto:** aviso de origem (seção 7.7).\n- **Q21 sólido e Q23 com \"não consigo responder\":** aviso de custo e registro (seção 7.7).\n- **Q23 frágil:** frase de conexão antes dos próximos passos (seção 7.7).\n\n---\n\n"
+    },
+    {
+      "id": "5",
+      "title": "Acionamento: quando cada resposta vira atenção, gargalo ou risco",
+      "source_line": 330,
+      "source_markdown": "## 5. Acionamento: quando cada resposta vira atenção, gargalo ou risco\n\nRegra geral: uma resposta frágil **sozinha** só vira gargalo ou risco se for de peso 3, ou se a camada chegar a 60%.\n\n| Pergunta | Peso | Camada | Frágil sozinha | Vira gargalo ou risco quando |\n|---|---|---|---|---|\n| Q6 | 3 | Oferta estrutural | risco | sempre, inclusive com \"não sei\" |\n| Q7 | 1 | Oferta operacional | atenção | com Q9 em atenção ou frágil e Q7 frágil: gargalo (67%) |\n| Q8 | 2 | Oferta estrutural | atenção | com Q6 em atenção: risco (70%) |\n| Q9 | 2 | Oferta operacional | gargalo (67%) | sempre |\n| Q10 | 3 | Captação estrutural | risco | com 5 ou mais fechamentos. Com 3 a 4, no máximo atenção. Com 1 a 2, sem leitura |\n| Q11 | 2 | Captação operacional | atenção | com Q13 em atenção ou frágil, e uma delas frágil: gargalo (75%) |\n| Q12 | 2 | Captação estrutural | atenção | com Q10 em atenção: risco (70%) |\n| Q13 | 2 | Captação operacional | atenção | com Q11 em atenção ou frágil, e uma delas frágil: gargalo (75%) |\n| Q14 | 2 | Presença operacional | atenção | com Q15 em atenção ou frágil, e uma delas frágil: gargalo (75%) |\n| Q15 | 2 | Presença operacional | atenção | igual a Q14 |\n| Q16 | 3 | Conversão operacional | gargalo, em \"mais de uma semana\" (ciclo médio ou longo) ou em frágil de ciclo curto | sempre que frágil |\n| Q17 | 2 | Conversão operacional | atenção | só como secundário |\n| Q18 | 3 | Conversão operacional | gargalo | sempre |\n| Q19 | 3 | Conversão operacional | gargalo | sempre |\n| Q20 | 2 | Conversão operacional | atenção | só como secundário |\n| Q21 | 3 | Gestão estrutural | risco | sempre |\n| Q22 | 2 | Gestão estrutural | atenção | com Q21 frágil já há risco. Sem Q21 frágil: risco com três frágeis entre Q22 e Q24 (67%), ou com duas frágeis e Q21 em atenção (61%) |\n| Q23 | 2 | Gestão estrutural | atenção | igual a Q22 |\n| Q24 | 2 | Gestão estrutural | atenção | igual a Q22 |\n\n**Resumo:** sete perguntas geram gargalo ou risco sozinhas: Q6, Q9, Q10, Q16, Q18, Q19 e Q21. As demais dependem de combinação.\n\n---\n\n"
+    },
+    {
+      "id": "6",
+      "title": "Estrutura do resultado",
+      "source_line": 360,
+      "source_markdown": "## 6. Estrutura do resultado\n\n### 6.1 Ordem fixa\n\n1. **Visão geral**, em três linhas: **Hoje**, **Em risco** e **Atenção estrutural**.\n2. **Principal gargalo operacional:** descrição, evidências, consequência, ações em ordem, o que não fazer ainda e limite da leitura.\n3. **Gargalos secundários**, em versão resumida.\n4. **Riscos estruturais**, com o formato de bloco de risco.\n5. **Outros pontos de atenção**, até três.\n6. **Próximos passos**, em três itens.\n7. **Fechamento comum.**\n\n### 6.2 Ordem de subcausas quando a camada é o gargalo principal\n\n- **Oferta:** Q9. Se Q9 não estiver frágil, e Q7 estiver, usa o bloco de Q7.\n- **Captação:** Q13, depois Q11.\n- **Presença digital:** Q14, depois Q15.\n- **Conversão:** Q18, depois Q16, Q19, Q17 e Q20.\n\n---\n\n"
+    },
+    {
+      "id": "8",
+      "title": "Privacidade e LGPD: requisitos para implementação",
+      "source_line": 843,
+      "source_markdown": "## 8. Privacidade e LGPD: requisitos para implementação\n\n**Nota:** este é um mapa de decisões e requisitos, não um parecer jurídico. A conformidade deve ser validada por advogado especializado em LGPD antes do lançamento comercial. Essa validação é obrigatória.\n\n- **Papéis:** a empresa que opera a plataforma é a controladora. Hospedagem, pagamentos, e-mail e, se existir, um provedor de IA são operadores. Cada operador precisa de contrato com cláusulas de proteção de dados.\n- **Dados coletados:** separar identificação (nome, e-mail, telefone, empresa, CPF ou CNPJ) das respostas. Respostas sobre o negócio de um empresário individual também são dados pessoais. Coletar só o necessário.\n- **Finalidades e bases legais:** gerar o diagnóstico, comunicar produtos e melhorar o modelo. Cada finalidade precisa de base legal própria, e o uso das respostas para validação exige finalidade explícita.\n- **Aviso de privacidade** antes do questionário: o que é coletado, para quê, com quem é compartilhado, por quanto tempo e como exercer direitos.\n- **Armazenamento e segurança:** local de armazenamento, criptografia em trânsito e em repouso, controle de acesso, registro de acessos e backups.\n- **Acesso:** quem vê as respostas. O titular, suporte com motivo registrado e a equipe do produto só em dados agregados. Se um provedor de IA receber respostas, é preciso definir onde elas ficam.\n- **Retenção:** prazo para respostas, para dados de conta, para leads não convertidos e para backups, com o destino após o prazo: eliminação ou anonimização real.\n- **Direitos do titular:** canal, prazo de resposta, verificação de identidade e o que a exclusão alcança, inclusive backups.\n- **Uso das respostas para validação:** exige anonimização real, não apenas remoção do nome. Respostas de empresas específicas podem ser identificáveis pelo contexto.\n- **Incidentes:** plano de resposta, com prazos de comunicação à autoridade e aos titulares conforme a LGPD. Verificar os detalhes com o jurídico.\n- **Cookies e rastreamento:** consentimento e gestão de preferências.\n- **Encarregado e canal de contato** publicados.\n- **Relatório de impacto:** avaliar a necessidade, conforme o volume e o uso das respostas.\n\n---\n\n"
+    },
+    {
+      "id": "9",
+      "title": "Histórico de decisões aprovadas",
+      "source_line": 863,
+      "source_markdown": "## 9. Histórico de decisões aprovadas\n\n1. Duas camadas de resultado: gargalo operacional e riscos estruturais.\n2. Escala de 0 a 2, pesos de 1 a 3, índice mostrado só internamente.\n3. Frágil por pergunta de peso 3, ou índice de 60% ou mais. Qualquer resposta em atenção ou frágil leva a camada a pelo menos atenção.\n4. Gargalo principal pela ordem Oferta → Captação → Presença → Conversão. Gestão não gera gargalo operacional.\n5. Sintomas só a jusante do principal. Secundários operacionais de outra pergunta da mesma camada, até dois.\n6. Riscos estruturais só quando frágeis, por categoria, até dois, pelo peso e depois pelo índice.\n7. Q10 com amostra mínima: cinco fechamentos para leitura completa.\n8. Q5B define o escopo esperado para Q8. *(Q7 voltou ao índice; ver seção 0.)*\n9. \"Não se aplica\" só por roteamento.\n10. Q19 com peso 3.\n11. Linha \"Hoje\" só operacional. Atenção estrutural em linha própria.\n12. \"Não sei\" em Q21 é frágil, em qualquer caso.\n13. Q4 com nova quarta opção. Q18 cobre também compras não concluídas.\n14. Ciclo com três faixas nomeadas: curto, médio e longo.\n15. Blocos de risco com a linha \"o que as respostas mostram / o que precisa ser confirmado\".\n16. Gestão estrutural, com texto de visibilidade.\n17. Validação de LGPD por advogado especializado antes do lançamento.\n\n---\n\n"
+    },
+    {
+      "id": "10",
+      "title": "O que a validação precisa testar",
+      "source_line": 885,
+      "source_markdown": "## 10. O que a validação precisa testar\n\n- **Concordância:** a classificação bate com a percepção do empresário ou de um consultor que conhece a operação?\n- **Compreensão:** perguntas e alternativas são entendidas sem explicação?\n- **Personalização:** o texto parece escrito para aquela empresa? É o risco principal, conforme a primeira validação manual.\n- **Falsos sintomas:** a regra causal aponta sintomas sem relação com o gargalo?\n- **Abandono:** em que pergunta as pessoas param?\n- **Intenção e compra:** uma pré-venda ou compra real confirma a intenção declarada?\n- **Calibração:** limite de 60%, pesos, faixas de ticket, limite de volume em Q22a e a amostra de Q10.\n- **Textos de referência:** os resultados escritos manualmente na validação devem servir de padrão para os modelos.\n\n**Limites declarados:** o diagnóstico não é cientificamente validado. Os pesos e limites são hipóteses. Ele aponta prioridades a partir de respostas autodeclaradas, e não substitui análise de dados da operação nem consultoria.\n\n\n---\n\n"
+    }
+  ],
+  "entries": [
+    {
+      "id": "0",
+      "title": "O que mudou em relação à versão 2",
+      "question_ids": [
+        "Q21",
+        "Q10",
+        "Q7",
+        "Q9",
+        "Q4",
+        "Q18",
+        "Q10a",
+        "Q22",
+        "Q22a",
+        "Q11",
+        "Q13",
+        "Q14",
+        "Q15"
+      ],
+      "source_markdown": "## 0. O que mudou em relação à versão 2\n\n**Versão 3.1, correções da verificação:** (1) frases próprias para respostas frágeis fora do gargalo (seção 7.4B); (2) linha \"Hoje\" com atenção operacional; (3) regra do passo 3 quando só há atenção; (4) ordem do passo 1 explicitada; (5) combinação de Gestão com Q21 em atenção; (6) risco de origem desconhecida (Q10, \"não sei\"); (7) frase de atenção de Q10 reescrita para ser acionável. A seção 11 traz os testes de aceitação.\n\n**Decisões aplicadas (1 a 17):** todas, com os desvios explicados abaixo.\n\n**Desvios em relação ao que foi aprovado (precisam de ciência):**\n\n1. **Decisão 8 revertida (Q7 volta ao índice).** A decisão 2 exige pelo menos duas perguntas pontuadas por camada. Sem Q7, a camada Oferta operacional fica só com Q9, e uma resposta frágil a daria 100%. Mantive Q7 no índice e criei um bloco de gargalo próprio para ela, o que resolve o problema de texto apontado na decisão 8.\n2. **Decisão 13 substituída (Q18-A removida).** Para aplicar Q18-A independentemente de Q4, seria preciso uma pergunta de roteamento a mais. Em vez disso, Q18 passou a cobrir conversas, propostas e compras não finalizadas. Assim, a mesma pergunta serve a modelos com e sem atendimento humano.\n3. **Decisão 12 respondida pelo padrão.** Você não recebeu recomendação específica nessa decisão. Apliquei: \"não sei\" em Q21 é frágil em qualquer caso. Quem não tem cálculo pode informar uma estimativa, que é atenção.\n\n**Ajustes de consistência que surgiram na consolidação:**\n\n- Q10 ganhou uma pergunta de contagem (Q10a), para aplicar a amostra mínima sem depender de interpretação.\n- Q22 ganhou uma pergunta de volume (Q22a), para aplicar a regra de frequência por volume.\n- A Captação foi dividida em duas camadas de leitura: Captação (Q11 e Q13) e Presença digital (Q14 e Q15). A ordem causal fica Oferta → Captação → Presença → Conversão.\n\n**Total:** 25 perguntas no fluxo completo. Duas delas (Q10a e Q22a) são de contagem, não pontuam.\n\n---\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "1",
+      "title": "Instrumento",
+      "question_ids": [],
+      "source_markdown": "## 1. Instrumento\n\n- **Produto:** diagnóstico de aquisição digital, R$ 37. Entrada do ecossistema.\n- **Público:** empresários e prestadores de serviço de qualquer segmento. Não pressupõe site, anúncios, redes sociais ou equipe comercial.\n- **Formato:** alternativas fechadas, sobre comportamentos recentes (últimos três meses, salvo indicação).\n- **Resultado:** duas camadas. O **gargalo operacional** é dano que já acontece. Os **riscos estruturais** são exposições futuras, como dependências e falta de informação.\n- **Limite declarado:** diagnostica práticas e clareza. Não mede resultado financeiro nem o mercado.\n\n---\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "3",
+      "title": "Roteamento",
+      "question_ids": [
+        "Q4",
+        "Q16",
+        "Q20",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q5",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q3",
+        "Q22",
+        "Q10a",
+        "Q21",
+        "Q2",
+        "Q1",
+        "Q5B",
+        "Q22a"
+      ],
+      "source_markdown": "## 3. Roteamento\n\n- **Q4 = quarta opção:** Q16 e Q20 não se aplicam. A Conversão fica com Q17 (peso 2), Q18 (peso 3) e Q19 (peso 3), com peso total 8. Atende o mínimo de duas perguntas pontuadas.\n- **Q5 = terceira opção:** o módulo de presença não se aplica. Captação fica com Q10, Q11, Q12 e Q13.\n- **Q3 = ciclo longo:** Q10 usa janela de seis meses. Q22 aceita \"mensalmente\" como sólido.\n- **Q10a em 1 a 2, ou \"não sei\":** Q10 não pontua. Captação estrutural fica sem leitura.\n- **Q16:** usa a tabela por ciclo (Q3).\n- **Q21:** a interpretação do valor usa Q2.\n- **Q1, Q2, Q5B, Q10a e Q22a:** não pontuam. Afetam texto e regra de amostra ou volume.\n- **\"Não se aplica\"** só existe por roteamento. Não é opção nas perguntas centrais.\n\n---\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.1",
+      "title": "Escala e índice",
+      "question_ids": [
+        "Q6",
+        "Q10",
+        "Q16",
+        "Q18",
+        "Q19",
+        "Q21",
+        "Q7"
+      ],
+      "source_markdown": "### 4.1 Escala e índice\n\n- **Níveis:** sólido = 0, atenção = 1, frágil = 2.\n- **Índice de cada camada ou subcategoria:** soma de (peso × nível) das perguntas aplicáveis e respondidas, dividida por (2 × soma dos pesos), em porcentagem.\n- **Cálculo em inteiros:** frágil pelo índice quando 5 × soma ≥ 3 × (2 × soma dos pesos). Equivale a 60%.\n- **Pesos:** 3 em Q6, Q10, Q16, Q18, Q19 e Q21. Peso 1 em Q7. Peso 2 nas demais.\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.2",
+      "title": "Nível de cada camada ou subcategoria",
+      "question_ids": [],
+      "source_markdown": "### 4.2 Nível de cada camada ou subcategoria\n\n- **Frágil:** há pergunta de peso 3 frágil, ou o índice é de 60% ou mais.\n- **Atenção:** não há frágil pelas regras anteriores, mas há ao menos uma resposta em atenção ou frágil.\n- **Sólido:** todas as respostas são sólidas.\n- **Sem leitura:** menos de duas perguntas pontuadas. Não gera diagnóstico. O resultado diz quais dados faltam.\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.3",
+      "title": "Camadas e subcategorias",
+      "question_ids": [
+        "Q7",
+        "Q9",
+        "Q11",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q6",
+        "Q8",
+        "Q10",
+        "Q12",
+        "Q21",
+        "Q24"
+      ],
+      "source_markdown": "### 4.3 Camadas e subcategorias\n\n- **Operacional:** Oferta (Q7 e Q9), Captação (Q11 e Q13), Presença digital (Q14 e Q15), Conversão (Q16, Q17, Q18, Q19 e Q20).\n- **Estrutural:** Oferta (Q6 e Q8), Captação (Q10 e Q12), Gestão (Q21 a Q24).\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.4",
+      "title": "Gargalo operacional principal",
+      "question_ids": [],
+      "source_markdown": "### 4.4 Gargalo operacional principal\n\n- É a primeira camada ou subcategoria, na ordem **Oferta → Captação → Presença → Conversão**, com nível frágil operacional.\n- Gestão não entra nessa camada.\n- A **subcausa** é a pergunta frágil de maior prioridade dentro da camada, na ordem da seção 6.2.\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.5",
+      "title": "Sintomas",
+      "question_ids": [],
+      "source_markdown": "### 4.5 Sintomas\n\n- São frágeis operacionais de camadas a jusante do principal.\n- Recebem a frase de sintoma (seção 7.6). Não têm bloco próprio.\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.6",
+      "title": "Secundários operacionais",
+      "question_ids": [
+        "Q18",
+        "Q19",
+        "Q16"
+      ],
+      "source_markdown": "### 4.6 Secundários operacionais\n\n- Até dois frágeis de outra pergunta da mesma camada principal, na ordem de prioridade.\n- Exemplo: se Conversão é o principal pela Q18, uma Q19 frágil aparece como secundário. Se a Q16 também for frágil, ela entra como o segundo secundário.\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.7",
+      "title": "Riscos estruturais",
+      "question_ids": [
+        "Q6",
+        "Q8",
+        "Q10",
+        "Q12",
+        "Q21",
+        "Q23",
+        "Q24",
+        "Q22"
+      ],
+      "source_markdown": "### 4.7 Riscos estruturais\n\n- Aparecem só quando frágeis. Atenção estrutural nunca é risco.\n- Até dois riscos, por **categoria** (Oferta, Captação ou Gestão).\n- **Ordem:** (1) peso da pergunta frágil de maior peso; (2) índice da categoria; (3) ordem fixa: Oferta, Captação, Gestão.\n- **Subcausa de cada categoria:** Oferta: Q6, depois Q8. Captação: Q10, depois Q12. Gestão: Q21, depois Q23, Q24 e Q22.\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.8",
+      "title": "Linha \"Hoje\"",
+      "question_ids": [],
+      "source_markdown": "### 4.8 Linha \"Hoje\"\n\n- Mostra só o gargalo operacional principal, com seus secundários.\n- Se não houver gargalo operacional, mostra o ponto de atenção operacional mais relevante, com o rótulo \"atenção\".\n- Se não houver nem um nem outro, mostra a frase padrão: \"Não há gargalo operacional nem ponto de atenção operacional relevante nas respostas.\"\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.9",
+      "title": "Atenção estrutural e lista de pontos de atenção",
+      "question_ids": [],
+      "source_markdown": "### 4.9 Atenção estrutural e lista de pontos de atenção\n\n- **Linha \"Atenção estrutural\":** mostra a atenção estrutural mais relevante, ordenada pelo peso da pergunta e pelo índice.\n- **Lista \"Outros pontos de atenção\":** até três itens, de qualquer camada, que não aparecem em outra linha. Ordem: operacional antes de estrutural; depois, peso da pergunta; depois, ordem de prioridade.\n- Uma resposta frágil que não virou gargalo nem risco usa a frase de atenção da sua pergunta (seção 7.4). Não existe frase separada para frágil.\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.10",
+      "title": "Inconclusivo",
+      "question_ids": [],
+      "source_markdown": "### 4.10 Inconclusivo\n\n- Uma camada ou subcategoria sem leitura (menos de duas perguntas pontuadas) não gera diagnóstico. O resultado diz o que falta.\n- \"Não sei\" não é inconclusivo. É um achado.\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "4.11",
+      "title": "Checagens de consistência",
+      "question_ids": [
+        "Q10",
+        "Q23",
+        "Q21"
+      ],
+      "source_markdown": "### 4.11 Checagens de consistência\n\nNão alteram a pontuação. Mudam o texto.\n\n- **Q10 com \"não sei de onde vieram\", e Q23 com registro pronto:** aviso de origem (seção 7.7).\n- **Q21 sólido e Q23 com \"não consigo responder\":** aviso de custo e registro (seção 7.7).\n- **Q23 frágil:** frase de conexão antes dos próximos passos (seção 7.7).\n\n---\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "5",
+      "title": "Acionamento: quando cada resposta vira atenção, gargalo ou risco",
+      "question_ids": [
+        "Q6",
+        "Q7",
+        "Q9",
+        "Q8",
+        "Q10",
+        "Q11",
+        "Q13",
+        "Q12",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q24",
+        "Q23"
+      ],
+      "source_markdown": "## 5. Acionamento: quando cada resposta vira atenção, gargalo ou risco\n\nRegra geral: uma resposta frágil **sozinha** só vira gargalo ou risco se for de peso 3, ou se a camada chegar a 60%.\n\n| Pergunta | Peso | Camada | Frágil sozinha | Vira gargalo ou risco quando |\n|---|---|---|---|---|\n| Q6 | 3 | Oferta estrutural | risco | sempre, inclusive com \"não sei\" |\n| Q7 | 1 | Oferta operacional | atenção | com Q9 em atenção ou frágil e Q7 frágil: gargalo (67%) |\n| Q8 | 2 | Oferta estrutural | atenção | com Q6 em atenção: risco (70%) |\n| Q9 | 2 | Oferta operacional | gargalo (67%) | sempre |\n| Q10 | 3 | Captação estrutural | risco | com 5 ou mais fechamentos. Com 3 a 4, no máximo atenção. Com 1 a 2, sem leitura |\n| Q11 | 2 | Captação operacional | atenção | com Q13 em atenção ou frágil, e uma delas frágil: gargalo (75%) |\n| Q12 | 2 | Captação estrutural | atenção | com Q10 em atenção: risco (70%) |\n| Q13 | 2 | Captação operacional | atenção | com Q11 em atenção ou frágil, e uma delas frágil: gargalo (75%) |\n| Q14 | 2 | Presença operacional | atenção | com Q15 em atenção ou frágil, e uma delas frágil: gargalo (75%) |\n| Q15 | 2 | Presença operacional | atenção | igual a Q14 |\n| Q16 | 3 | Conversão operacional | gargalo, em \"mais de uma semana\" (ciclo médio ou longo) ou em frágil de ciclo curto | sempre que frágil |\n| Q17 | 2 | Conversão operacional | atenção | só como secundário |\n| Q18 | 3 | Conversão operacional | gargalo | sempre |\n| Q19 | 3 | Conversão operacional | gargalo | sempre |\n| Q20 | 2 | Conversão operacional | atenção | só como secundário |\n| Q21 | 3 | Gestão estrutural | risco | sempre |\n| Q22 | 2 | Gestão estrutural | atenção | com Q21 frágil já há risco. Sem Q21 frágil: risco com três frágeis entre Q22 e Q24 (67%), ou com duas frágeis e Q21 em atenção (61%) |\n| Q23 | 2 | Gestão estrutural | atenção | igual a Q22 |\n| Q24 | 2 | Gestão estrutural | atenção | igual a Q22 |\n\n**Resumo:** sete perguntas geram gargalo ou risco sozinhas: Q6, Q9, Q10, Q16, Q18, Q19 e Q21. As demais dependem de combinação.\n\n---\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "6.1",
+      "title": "Ordem fixa",
+      "question_ids": [],
+      "source_markdown": "### 6.1 Ordem fixa\n\n1. **Visão geral**, em três linhas: **Hoje**, **Em risco** e **Atenção estrutural**.\n2. **Principal gargalo operacional:** descrição, evidências, consequência, ações em ordem, o que não fazer ainda e limite da leitura.\n3. **Gargalos secundários**, em versão resumida.\n4. **Riscos estruturais**, com o formato de bloco de risco.\n5. **Outros pontos de atenção**, até três.\n6. **Próximos passos**, em três itens.\n7. **Fechamento comum.**\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "6.2",
+      "title": "Ordem de subcausas quando a camada é o gargalo principal",
+      "question_ids": [
+        "Q9",
+        "Q7",
+        "Q13",
+        "Q11",
+        "Q14",
+        "Q15",
+        "Q18",
+        "Q16",
+        "Q19",
+        "Q17",
+        "Q20"
+      ],
+      "source_markdown": "### 6.2 Ordem de subcausas quando a camada é o gargalo principal\n\n- **Oferta:** Q9. Se Q9 não estiver frágil, e Q7 estiver, usa o bloco de Q7.\n- **Captação:** Q13, depois Q11.\n- **Presença digital:** Q14, depois Q15.\n- **Conversão:** Q18, depois Q16, Q19, Q17 e Q20.\n\n---\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "8",
+      "title": "Privacidade e LGPD: requisitos para implementação",
+      "question_ids": [],
+      "source_markdown": "## 8. Privacidade e LGPD: requisitos para implementação\n\n**Nota:** este é um mapa de decisões e requisitos, não um parecer jurídico. A conformidade deve ser validada por advogado especializado em LGPD antes do lançamento comercial. Essa validação é obrigatória.\n\n- **Papéis:** a empresa que opera a plataforma é a controladora. Hospedagem, pagamentos, e-mail e, se existir, um provedor de IA são operadores. Cada operador precisa de contrato com cláusulas de proteção de dados.\n- **Dados coletados:** separar identificação (nome, e-mail, telefone, empresa, CPF ou CNPJ) das respostas. Respostas sobre o negócio de um empresário individual também são dados pessoais. Coletar só o necessário.\n- **Finalidades e bases legais:** gerar o diagnóstico, comunicar produtos e melhorar o modelo. Cada finalidade precisa de base legal própria, e o uso das respostas para validação exige finalidade explícita.\n- **Aviso de privacidade** antes do questionário: o que é coletado, para quê, com quem é compartilhado, por quanto tempo e como exercer direitos.\n- **Armazenamento e segurança:** local de armazenamento, criptografia em trânsito e em repouso, controle de acesso, registro de acessos e backups.\n- **Acesso:** quem vê as respostas. O titular, suporte com motivo registrado e a equipe do produto só em dados agregados. Se um provedor de IA receber respostas, é preciso definir onde elas ficam.\n- **Retenção:** prazo para respostas, para dados de conta, para leads não convertidos e para backups, com o destino após o prazo: eliminação ou anonimização real.\n- **Direitos do titular:** canal, prazo de resposta, verificação de identidade e o que a exclusão alcança, inclusive backups.\n- **Uso das respostas para validação:** exige anonimização real, não apenas remoção do nome. Respostas de empresas específicas podem ser identificáveis pelo contexto.\n- **Incidentes:** plano de resposta, com prazos de comunicação à autoridade e aos titulares conforme a LGPD. Verificar os detalhes com o jurídico.\n- **Cookies e rastreamento:** consentimento e gestão de preferências.\n- **Encarregado e canal de contato** publicados.\n- **Relatório de impacto:** avaliar a necessidade, conforme o volume e o uso das respostas.\n\n---\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "9",
+      "title": "Histórico de decisões aprovadas",
+      "question_ids": [
+        "Q10",
+        "Q5B",
+        "Q8",
+        "Q7",
+        "Q19",
+        "Q21",
+        "Q4",
+        "Q18"
+      ],
+      "source_markdown": "## 9. Histórico de decisões aprovadas\n\n1. Duas camadas de resultado: gargalo operacional e riscos estruturais.\n2. Escala de 0 a 2, pesos de 1 a 3, índice mostrado só internamente.\n3. Frágil por pergunta de peso 3, ou índice de 60% ou mais. Qualquer resposta em atenção ou frágil leva a camada a pelo menos atenção.\n4. Gargalo principal pela ordem Oferta → Captação → Presença → Conversão. Gestão não gera gargalo operacional.\n5. Sintomas só a jusante do principal. Secundários operacionais de outra pergunta da mesma camada, até dois.\n6. Riscos estruturais só quando frágeis, por categoria, até dois, pelo peso e depois pelo índice.\n7. Q10 com amostra mínima: cinco fechamentos para leitura completa.\n8. Q5B define o escopo esperado para Q8. *(Q7 voltou ao índice; ver seção 0.)*\n9. \"Não se aplica\" só por roteamento.\n10. Q19 com peso 3.\n11. Linha \"Hoje\" só operacional. Atenção estrutural em linha própria.\n12. \"Não sei\" em Q21 é frágil, em qualquer caso.\n13. Q4 com nova quarta opção. Q18 cobre também compras não concluídas.\n14. Ciclo com três faixas nomeadas: curto, médio e longo.\n15. Blocos de risco com a linha \"o que as respostas mostram / o que precisa ser confirmado\".\n16. Gestão estrutural, com texto de visibilidade.\n17. Validação de LGPD por advogado especializado antes do lançamento.\n\n---\n\n",
+      "hypothesis_markers": []
+    },
+    {
+      "id": "10",
+      "title": "O que a validação precisa testar",
+      "question_ids": [
+        "Q22a",
+        "Q10"
+      ],
+      "source_markdown": "## 10. O que a validação precisa testar\n\n- **Concordância:** a classificação bate com a percepção do empresário ou de um consultor que conhece a operação?\n- **Compreensão:** perguntas e alternativas são entendidas sem explicação?\n- **Personalização:** o texto parece escrito para aquela empresa? É o risco principal, conforme a primeira validação manual.\n- **Falsos sintomas:** a regra causal aponta sintomas sem relação com o gargalo?\n- **Abandono:** em que pergunta as pessoas param?\n- **Intenção e compra:** uma pré-venda ou compra real confirma a intenção declarada?\n- **Calibração:** limite de 60%, pesos, faixas de ticket, limite de volume em Q22a e a amostra de Q10.\n- **Textos de referência:** os resultados escritos manualmente na validação devem servir de padrão para os modelos.\n\n**Limites declarados:** o diagnóstico não é cientificamente validado. Os pesos e limites são hipóteses. Ele aponta prioridades a partir de respostas autodeclaradas, e não substitui análise de dados da operação nem consultoria.\n\n\n---\n\n",
+      "hypothesis_markers": [
+        "**Limites declarados:** o diagnóstico não é cientificamente validado. Os pesos e limites são hipóteses. Ele aponta prioridades a partir de respostas autodeclaradas, e não substitui análise de dados da operação nem consultoria."
+      ]
+    }
+  ],
+  "levels": {
+    "sólido": 0,
+    "atenção": 1,
+    "frágil": 2
+  },
+  "question_weights": {
+    "Q6": 3,
+    "Q7": 1,
+    "Q8": 2,
+    "Q9": 2,
+    "Q10": 3,
+    "Q11": 2,
+    "Q12": 2,
+    "Q13": 2,
+    "Q14": 2,
+    "Q15": 2,
+    "Q16": 3,
+    "Q17": 2,
+    "Q18": 3,
+    "Q19": 3,
+    "Q20": 2,
+    "Q21": 3,
+    "Q22": 2,
+    "Q23": 2,
+    "Q24": 2
+  },
+  "non_scoring_question_ids": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q5B",
+    "Q10a",
+    "Q22a"
+  ],
+  "scoring": {
+    "index_source": "soma de (peso × nível) das perguntas aplicáveis e respondidas, dividida por (2 × soma dos pesos), em porcentagem.",
+    "integer_threshold_source": "5 × soma ≥ 3 × (2 × soma dos pesos)",
+    "fragile_threshold_percent": 60,
+    "minimum_scored_questions": 2,
+    "weight_3_fragile_override": true,
+    "validation_status": "pesos e limites especificados; hipóteses não validadas conforme seção 10"
+  },
+  "layers": {
+    "operacional": {
+      "Oferta": [
+        "Q7",
+        "Q9"
+      ],
+      "Captação": [
+        "Q11",
+        "Q13"
+      ],
+      "Presença digital": [
+        "Q14",
+        "Q15"
+      ],
+      "Conversão": [
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20"
+      ]
+    },
+    "estrutural": {
+      "Oferta": [
+        "Q6",
+        "Q8"
+      ],
+      "Captação": [
+        "Q10",
+        "Q12"
+      ],
+      "Gestão": [
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ]
+    }
+  },
+  "operational_order": [
+    "Oferta",
+    "Captação",
+    "Presença digital",
+    "Conversão"
+  ],
+  "operational_subcause_order": {
+    "Oferta": [
+      "Q9",
+      "Q7"
+    ],
+    "Captação": [
+      "Q13",
+      "Q11"
+    ],
+    "Presença digital": [
+      "Q14",
+      "Q15"
+    ],
+    "Conversão": [
+      "Q18",
+      "Q16",
+      "Q19",
+      "Q17",
+      "Q20"
+    ]
+  },
+  "structural_subcause_order": {
+    "Oferta": [
+      "Q6",
+      "Q8"
+    ],
+    "Captação": [
+      "Q10",
+      "Q12"
+    ],
+    "Gestão": [
+      "Q21",
+      "Q23",
+      "Q24",
+      "Q22"
+    ]
+  },
+  "limits": {
+    "operational_secondaries": 2,
+    "structural_risk_categories": 2,
+    "other_attention_points": 3
+  },
+  "activation_table": [
+    {
+      "question_id": "Q6",
+      "weight_source": "3",
+      "layer_source": "Oferta estrutural",
+      "fragile_alone_source": "risco",
+      "activation_source": "sempre, inclusive com \"não sei\""
+    },
+    {
+      "question_id": "Q7",
+      "weight_source": "1",
+      "layer_source": "Oferta operacional",
+      "fragile_alone_source": "atenção",
+      "activation_source": "com Q9 em atenção ou frágil e Q7 frágil: gargalo (67%)"
+    },
+    {
+      "question_id": "Q8",
+      "weight_source": "2",
+      "layer_source": "Oferta estrutural",
+      "fragile_alone_source": "atenção",
+      "activation_source": "com Q6 em atenção: risco (70%)"
+    },
+    {
+      "question_id": "Q9",
+      "weight_source": "2",
+      "layer_source": "Oferta operacional",
+      "fragile_alone_source": "gargalo (67%)",
+      "activation_source": "sempre"
+    },
+    {
+      "question_id": "Q10",
+      "weight_source": "3",
+      "layer_source": "Captação estrutural",
+      "fragile_alone_source": "risco",
+      "activation_source": "com 5 ou mais fechamentos. Com 3 a 4, no máximo atenção. Com 1 a 2, sem leitura"
+    },
+    {
+      "question_id": "Q11",
+      "weight_source": "2",
+      "layer_source": "Captação operacional",
+      "fragile_alone_source": "atenção",
+      "activation_source": "com Q13 em atenção ou frágil, e uma delas frágil: gargalo (75%)"
+    },
+    {
+      "question_id": "Q12",
+      "weight_source": "2",
+      "layer_source": "Captação estrutural",
+      "fragile_alone_source": "atenção",
+      "activation_source": "com Q10 em atenção e Q12 frágil: risco estrutural atribuído à fragilidade de planejamento em Q12; não atribuir dependência de origem a Q10 quando Q10a = 3 a 4"
+    },
+    {
+      "question_id": "Q13",
+      "weight_source": "2",
+      "layer_source": "Captação operacional",
+      "fragile_alone_source": "atenção",
+      "activation_source": "com Q11 em atenção ou frágil, e uma delas frágil: gargalo (75%)"
+    },
+    {
+      "question_id": "Q14",
+      "weight_source": "2",
+      "layer_source": "Presença operacional",
+      "fragile_alone_source": "atenção",
+      "activation_source": "com Q15 em atenção ou frágil, e uma delas frágil: gargalo (75%)"
+    },
+    {
+      "question_id": "Q15",
+      "weight_source": "2",
+      "layer_source": "Presença operacional",
+      "fragile_alone_source": "atenção",
+      "activation_source": "igual a Q14"
+    },
+    {
+      "question_id": "Q16",
+      "weight_source": "3",
+      "layer_source": "Conversão operacional",
+      "fragile_alone_source": "gargalo, em \"mais de uma semana\" (ciclo médio ou longo) ou em frágil de ciclo curto",
+      "activation_source": "sempre que frágil"
+    },
+    {
+      "question_id": "Q17",
+      "weight_source": "2",
+      "layer_source": "Conversão operacional",
+      "fragile_alone_source": "atenção",
+      "activation_source": "não gera gargalo sozinha; pode ser subcausa principal se a camada Conversão já estiver frágil pelo índice e a pergunta estiver frágil, respeitando a ordem da seção 6.2"
+    },
+    {
+      "question_id": "Q18",
+      "weight_source": "3",
+      "layer_source": "Conversão operacional",
+      "fragile_alone_source": "gargalo",
+      "activation_source": "sempre"
+    },
+    {
+      "question_id": "Q19",
+      "weight_source": "3",
+      "layer_source": "Conversão operacional",
+      "fragile_alone_source": "gargalo",
+      "activation_source": "sempre"
+    },
+    {
+      "question_id": "Q20",
+      "weight_source": "2",
+      "layer_source": "Conversão operacional",
+      "fragile_alone_source": "atenção",
+      "activation_source": "não gera gargalo sozinha; permanece na ordem de subcausas e só pode explicar uma camada Conversão já frágil; com os pesos e a composição atuais, não será a primeira subcausa quando a fragilidade decorrer do índice"
+    },
+    {
+      "question_id": "Q21",
+      "weight_source": "3",
+      "layer_source": "Gestão estrutural",
+      "fragile_alone_source": "risco",
+      "activation_source": "sempre"
+    },
+    {
+      "question_id": "Q22",
+      "weight_source": "2",
+      "layer_source": "Gestão estrutural",
+      "fragile_alone_source": "atenção",
+      "activation_source": "com Q21 frágil já há risco. Sem Q21 frágil: risco com três frágeis entre Q22 e Q24 (67%), ou com duas frágeis e Q21 em atenção (61%)"
+    },
+    {
+      "question_id": "Q23",
+      "weight_source": "2",
+      "layer_source": "Gestão estrutural",
+      "fragile_alone_source": "atenção",
+      "activation_source": "igual a Q22"
+    },
+    {
+      "question_id": "Q24",
+      "weight_source": "2",
+      "layer_source": "Gestão estrutural",
+      "fragile_alone_source": "atenção",
+      "activation_source": "igual a Q22"
+    }
+  ],
+  "routing": [
+    {
+      "question_id": "Q8",
+      "display_condition": null,
+      "dependencies": [
+        {
+          "question_id": "Q5B",
+          "purpose": "escopo esperado e texto de risco de público"
+        }
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "display_condition": null,
+      "dependencies": [
+        {
+          "question_id": "Q10a",
+          "purpose": "amostra mínima e ajuste do nível"
+        },
+        {
+          "question_id": "Q3",
+          "purpose": "janela de seis meses no ciclo longo"
+        }
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "display_condition": null,
+      "dependencies": [
+        {
+          "question_id": "Q20",
+          "purpose": "regra da redução deliberada, somente quando Q20 for aplicável"
+        },
+        {
+          "question_id": "Q4",
+          "purpose": "identificar autoatendimento; Q4 na quarta opção remove Q20 e não penaliza a redução deliberada"
+        }
+      ]
+    },
+    {
+      "question_id": "Q14",
+      "display_condition": {
+        "question_id": "Q5",
+        "operator": "in",
+        "alternative_positions": [
+          1,
+          2
+        ],
+        "source": "Presença digital (subcategoria de Captação; ativa se Q5 for a primeira ou a segunda opção)"
+      },
+      "dependencies": [
+        {
+          "question_id": "Q5",
+          "purpose": "ativação do módulo"
+        }
+      ]
+    },
+    {
+      "question_id": "Q15",
+      "display_condition": {
+        "question_id": "Q5",
+        "operator": "in",
+        "alternative_positions": [
+          1,
+          2
+        ],
+        "source": "Presença digital (subcategoria de Captação; ativa se Q5 for a primeira ou a segunda opção)"
+      },
+      "dependencies": [
+        {
+          "question_id": "Q5",
+          "purpose": "ativação do módulo"
+        }
+      ]
+    },
+    {
+      "question_id": "Q16",
+      "display_condition": {
+        "question_id": "Q4",
+        "operator": "not_equal",
+        "alternative_position": 4,
+        "source": "Q4 = quarta opção: Q16 e Q20 não se aplicam."
+      },
+      "dependencies": [
+        {
+          "question_id": "Q4",
+          "purpose": "aplicabilidade"
+        },
+        {
+          "question_id": "Q3",
+          "purpose": "classificação por ciclo"
+        }
+      ]
+    },
+    {
+      "question_id": "Q18",
+      "display_condition": null,
+      "dependencies": [
+        {
+          "question_id": "Q4",
+          "purpose": "variante para compra sem atendimento humano"
+        }
+      ]
+    },
+    {
+      "question_id": "Q20",
+      "display_condition": {
+        "question_id": "Q4",
+        "operator": "not_equal",
+        "alternative_position": 4,
+        "source": "Q4 = quarta opção: Q16 e Q20 não se aplicam."
+      },
+      "dependencies": [
+        {
+          "question_id": "Q4",
+          "purpose": "aplicabilidade"
+        }
+      ]
+    },
+    {
+      "question_id": "Q21",
+      "display_condition": null,
+      "dependencies": [
+        {
+          "question_id": "Q2",
+          "purpose": "interpretação textual do custo, não da pontuação"
+        }
+      ]
+    },
+    {
+      "question_id": "Q22",
+      "display_condition": null,
+      "dependencies": [
+        {
+          "question_id": "Q22a",
+          "purpose": "volume baixo; hipótese a validar"
+        },
+        {
+          "question_id": "Q3",
+          "purpose": "frequência por ciclo"
+        }
+      ]
+    }
+  ],
+  "special_rules": [
+    {
+      "id": "2.Q10",
+      "question_ids": [
+        "Q10",
+        "Q10a",
+        "Q3"
+      ],
+      "source_markdown": "**Q10 · estrutural · peso 3.** Dos clientes que fecharam no período, qual parte veio da origem que mais trouxe clientes?\n\n*Passo prévio, Q10a:* quantos clientes fecharam no período? (1 a 2 · 3 a 4 · 5 ou mais · não sei)\n\n- Menos da metade: *sólido*\n- De metade a menos de 80%: *atenção*\n- 80% ou mais, inclusive quando todos vieram de uma origem só: *frágil*\n- Não sei de onde vieram: *frágil*\n\n*Regra de amostra:*\n- **Q10a em 1 a 2, ou em \"não sei\":** Q10 não pontua. A camada Captação estrutural fica sem leitura, e o resultado diz que não há dados suficientes para avaliar a origem.\n- **Q10a em 3 a 4:** o nível máximo é atenção. Frágil vira atenção, e sólido também vira atenção. O texto usa \"nas suas últimas [n] vendas\".\n- **Q10a em 5 ou mais:** critério completo.\n- **Indicações:** indicações de uma mesma pessoa ou empresa contam como uma origem. Isso é limitação declarada.",
+      "status": "regra de amostra aprovada; pendência P06 (valores não coletados) permanece"
+    },
+    {
+      "id": "2.Q11",
+      "question_ids": [
+        "Q11",
+        "Q20",
+        "Q4"
+      ],
+      "source_markdown": "**Q11 · operacional · peso 2.** Nos últimos seis meses, como foi o volume de contatos novos?\n- Estável ou crescente, sem quedas grandes: *sólido*\n- Oscilou bastante, com meses quase sem contatos: *atenção*\n- Caiu e não voltou ao nível anterior: *frágil*\n- Não acompanho esse volume: *frágil*\n- Reduzi de propósito, com critério definido e registrado, para priorizar capacidade, margem ou qualidade: *sólido*\n\n*Regra da redução deliberada:* a alternativa só é sólida se a decisão e o critério estiverem registrados. Se Q20 estiver frágil, a classificação da Q11 passa a atenção. Se Q20 estiver sólida ou em atenção, Q11 permanece sólida. Se Q20 não se aplicar e for removida pelo autoatendimento (Q4, quarta opção), Q11 permanece sólida; a ausência de Q20 não é tratada como fragilidade.",
+      "status": "regra aprovada; aplicar Q20 somente quando aplicável"
+    },
+    {
+      "id": "2.Q16",
+      "question_ids": [
+        "Q16",
+        "Q4",
+        "Q3"
+      ],
+      "source_markdown": "**Q16 · operacional · peso 3.** Nos últimos três meses, em quanto tempo você costuma responder a um contato novo?\n\nA leitura depende do ciclo (Q3):\n\n| Resposta | Ciclo curto | Ciclo médio ou longo |\n|---|---|---|\n| No mesmo dia útil, em poucas horas | sólido | sólido |\n| Em até dois dias úteis | atenção | sólido |\n| De três dias úteis a uma semana | frágil | atenção |\n| Mais de uma semana, ou quando sobra tempo | frágil | frágil |\n| Não acompanho esse tempo | frágil | atenção |",
+      "status": "especificado; conferir pendências"
+    },
+    {
+      "id": "2.Q18",
+      "question_ids": [
+        "Q18",
+        "Q4"
+      ],
+      "source_markdown": "**Q18 · operacional · peso 3.** Nos últimos três meses, o que acontece com os interessados, propostas ou compras que não se concluíram?\n- Têm um acompanhamento definido, com data ou gatilho de retorno: *sólido*\n- Acompanho alguns, mas sem critério: *atenção*\n- Não acompanho: o contato ou a compra se perde: *frágil*\n- Não sei quantos ficaram sem retorno: *frágil*\n\n*Substitui a antiga Q18-A.* Cobre conversas, propostas e carrinhos, para que a mesma pergunta sirva a modelos com e sem atendimento humano.",
+      "status": "especificado; conferir pendências"
+    },
+    {
+      "id": "2.Q21",
+      "question_ids": [
+        "Q21",
+        "Q2"
+      ],
+      "source_markdown": "**Q21 · estrutural · peso 3.** Você sabe quanto custa, em média, conquistar um cliente novo, incluindo o tempo de quem prospecta e faz propostas?\n- Sim, calculo com base em registros de gastos e de tempo: *sólido*\n- Tenho uma estimativa aproximada, sem cálculo: *atenção*\n- Sei quanto gasto em captação, mas não considero o tempo nem relaciono com os clientes: *atenção*\n- Não sei: *frágil*\n\n*Uso:* a pontuação mede se a empresa conhece o custo, não se o custo é alto. A leitura do valor depende do ticket (Q2) e fica no texto. Quem não tem gasto direto de captação calcula pelo tempo, e a opção de estimativa cobre esse caso.",
+      "status": "especificado; conferir pendências"
+    },
+    {
+      "id": "2.Q22",
+      "question_ids": [
+        "Q22",
+        "Q22a",
+        "Q3"
+      ],
+      "source_markdown": "**Q22 · estrutural · peso 2.** Com que frequência você analisa os números de captação e vendas?\n- Semanalmente ou mais: *sólido*\n- Mensalmente: *sólido* se o volume for baixo (Q22a) ou o ciclo for longo (Q3); *atenção* nos demais casos\n- Só quando algo muda ou aparece um problema: *frágil*\n- Raramente ou nunca: *frágil*\n\n*Passo prévio, Q22a:* quantos contatos novos chegam por mês, em média? (até 20 · mais de 20 · não sei)\n\n*Limite de volume baixo:* até 20 contatos por mês. **(hipótese a validar)** Com \"não sei\", a regra usa apenas o ciclo.",
+      "status": "hipótese a validar"
+    }
+  ],
+  "text_entry_ids": [
+    "7.1.fallback.1",
+    "7.1.row.1",
+    "7.1.row.10",
+    "7.1.row.11",
+    "7.1.row.12",
+    "7.1.row.13",
+    "7.1.row.14",
+    "7.1.row.15",
+    "7.1.row.16",
+    "7.1.row.17",
+    "7.1.row.18",
+    "7.1.row.19",
+    "7.1.row.2",
+    "7.1.row.3",
+    "7.1.row.4",
+    "7.1.row.5",
+    "7.1.row.6",
+    "7.1.row.7",
+    "7.1.row.8",
+    "7.1.row.9",
+    "7.2.block.1",
+    "7.2.block.10",
+    "7.2.block.11",
+    "7.2.block.2",
+    "7.2.block.3",
+    "7.2.block.4",
+    "7.2.block.5",
+    "7.2.block.6",
+    "7.2.block.7",
+    "7.2.block.8",
+    "7.2.block.9",
+    "7.3.block.1",
+    "7.3.block.10",
+    "7.3.block.2",
+    "7.3.block.3",
+    "7.3.block.4",
+    "7.3.block.5",
+    "7.3.block.6",
+    "7.3.block.7",
+    "7.3.block.8",
+    "7.3.block.9",
+    "7.4.row.1",
+    "7.4.row.10",
+    "7.4.row.11",
+    "7.4.row.12",
+    "7.4.row.13",
+    "7.4.row.14",
+    "7.4.row.15",
+    "7.4.row.16",
+    "7.4.row.17",
+    "7.4.row.18",
+    "7.4.row.19",
+    "7.4.row.2",
+    "7.4.row.20",
+    "7.4.row.21",
+    "7.4.row.22",
+    "7.4.row.23",
+    "7.4.row.24",
+    "7.4.row.25",
+    "7.4.row.26",
+    "7.4.row.27",
+    "7.4.row.3",
+    "7.4.row.4",
+    "7.4.row.5",
+    "7.4.row.6",
+    "7.4.row.7",
+    "7.4.row.8",
+    "7.4.row.9",
+    "7.4B.row.1",
+    "7.4B.row.10",
+    "7.4B.row.11",
+    "7.4B.row.12",
+    "7.4B.row.2",
+    "7.4B.row.3",
+    "7.4B.row.4",
+    "7.4B.row.5",
+    "7.4B.row.6",
+    "7.4B.row.7",
+    "7.4B.row.8",
+    "7.4B.row.9",
+    "7.5.item.1",
+    "7.5.item.2",
+    "7.6.item.1",
+    "7.7.item.1",
+    "7.7.item.2",
+    "7.7.item.3",
+    "7.7.item.4",
+    "7.7.item.5",
+    "7.8.item.1",
+    "7.9.item.1",
+    "7.9.item.2",
+    "7.9.item.3"
+  ],
+  "pending_issues": [
+    {
+      "id": "P01",
+      "source_sections": "0, 2",
+      "title": "Total divergente",
+      "description": "A especificação declara 25 perguntas; existem Q1–Q24, Q5B, Q10a e Q22a: 27 identificadores. Nenhuma pergunta foi excluída.",
+      "status": "resolvido — 25 itens principais; Q10a e Q22a são duas perguntas auxiliares condicionais; 27 IDs técnicos; progresso calculado pelo fluxo efetivamente exibido."
+    },
+    {
+      "id": "P02",
+      "source_sections": "4.4, 6.2",
+      "title": "Referência de prioridade",
+      "description": "A seção 4.4 remete à seção 5.2, que não existe. A ordem está na seção 6.2; ambas as redações foram preservadas.",
+      "status": "resolvido — prioridade da subcausa remete à seção 6.2."
+    },
+    {
+      "id": "P03",
+      "source_sections": "4.9, 7.4, 7.4B, T1",
+      "title": "Frases frágeis fora do gargalo",
+      "description": "4.9 e 7.4 dizem usar a frase de atenção e que não existe frase separada; 7.4B e T1 exigem frases próprias. Não foi escolhida precedência.",
+      "status": "resolvido — precedência e deduplicação definidas em report_selection_rules."
+    },
+    {
+      "id": "P04",
+      "source_sections": "2/Q11",
+      "title": "Redução deliberada",
+      "description": "O caso especial não tem alternativa fechada nem pergunta para coletar a redução proposital e o critério escrito. Não foi inventada alternativa.",
+      "status": "resolvido — alternativa fechada de redução deliberada adicionada à Q11."
+    },
+    {
+      "id": "P05",
+      "source_sections": "2/Q11, 3/Q4",
+      "title": "Dependência não aplicável",
+      "description": "Não está definido como aplicar a exceção de Q11 quando Q20 é removida pelo autoatendimento.",
+      "status": "resolvido — Q20 não aplicável por autoatendimento não penaliza Q11."
+    },
+    {
+      "id": "P06",
+      "source_sections": "2/Q10, 7.3",
+      "title": "Valores não coletados",
+      "description": "Q10a coleta faixas, mas textos exigem [n] exato e Q10 exige [parte]. Não há coleta de contagem exata ou percentual exato; com 3 a 4 não se sabe [n].",
+      "status": "resolvido — período Q10/Q10a dinâmico; sem placeholders de contagem ou percentual não coletados."
+    },
+    {
+      "id": "P07",
+      "source_sections": "2/Q2, 2/Q21",
+      "title": "Valor do custo e ticket",
+      "description": "Não há pergunta para coletar o valor do custo citado na interpretação; limites das faixas de ticket se sobrepõem em R$ 300, R$ 3.000 e R$ 30.000. Faixas são provisórias.",
+      "status": "resolvido na especificação — faixas Q2 sem sobreposição; Q21 não afirma CAC numérico. Calibração empírica continua provisória."
+    },
+    {
+      "id": "P08",
+      "source_sections": "2/Q22a, 10",
+      "title": "Hipóteses de calibração",
+      "description": "Até 20 contatos é hipótese a validar. Seção 10 declara pesos e limites como hipóteses, apesar de serem parâmetros especificados. Preservados como especificados, não como validados.",
+      "status": "provisório controlado — baseline 3.1 mantido; protocolo de calibração documentado, ainda sem validação empírica."
+    },
+    {
+      "id": "P09",
+      "source_sections": "7.1, 7.2/Q7",
+      "title": "Visão geral de Oferta",
+      "description": "A linha Hoje de Oferta fala do combinado após a venda também para Q7, mas Q7 mede clareza dos contatos. Não foi reescrita.",
+      "status": "resolvido — templates de Oferta separados para Q7 e Q9."
+    },
+    {
+      "id": "P10",
+      "source_sections": "2/Q16, 7.2/Q16",
+      "title": "Evidência incompleta",
+      "description": "Q16 em ciclo curto admite três dias úteis a uma semana como frágil, mas o bloco de evidências só cita mais de uma semana ou não acompanhar.",
+      "status": "resolvido — evidência Q16 passa a respeitar alternativa e ciclo de venda."
+    },
+    {
+      "id": "P11",
+      "source_sections": "7.3/Q12",
+      "title": "Evidência não garantida",
+      "description": "O bloco de risco de Q12 também afirma queda percebida tarde ou entrada não acompanhada, mas risco estrutural depende de Q10 e Q12; Q13 pode ser sólido.",
+      "status": "resolvido — evidência do risco Q12 não atribui comportamento de Q13."
+    },
+    {
+      "id": "P12",
+      "source_sections": "7.4B",
+      "title": "Variantes de não sei",
+      "description": "Frases frágeis de Q7, Q11, Q14, Q15, Q17, Q20, Q22, Q23 e Q24 não distinguem todas as alternativas frágeis, podendo afirmar comportamento não relatado.",
+      "status": "resolvido — variantes de “não sei/não acompanho” separadas de comportamentos relatados."
+    },
+    {
+      "id": "P13",
+      "source_sections": "4.9, 6.2, 7.9",
+      "title": "Ordenação incompleta",
+      "description": "Não há desempate final explícito da atenção estrutural, prioridade global entre camadas para Outros pontos de atenção, nem ordem para escolher múltiplos dados incertos no passo 2.",
+      "status": "resolvido — desempates determinísticos documentados."
+    },
+    {
+      "id": "P14",
+      "source_sections": "11",
+      "title": "Cenários incompletos",
+      "description": "Seis perfis fornecem resultados esperados, não um vetor completo de respostas. T1–T10 também têm entradas parciais. Não podem ser executados contra um motor sem completar entradas; não foram inventadas respostas.",
+      "status": "resolvido para validação técnica — vetores sintéticos completos e regressões adicionadas; perfis originais continuam não executáveis por falta de respostas completas."
+    },
+    {
+      "id": "P15",
+      "source_sections": "7.1–7.4",
+      "title": "Textos para revisão",
+      "description": "Todas as marcações (novo, para revisão) permanecem identificadas; aprovação editorial pendente antes de implementar esses textos.",
+      "status": "resolvido — textos marcados para revisão aprovados pela autorização global do usuário."
+    },
+    {
+      "id": "P16",
+      "source_sections": "8",
+      "title": "Decisões de privacidade",
+      "description": "Operadores, bases legais, prazos de retenção, canais, acesso, tratamento por IA, incidentes e avaliação de impacto precisam de definições e validação jurídica antes do lançamento.",
+      "status": "bloqueio externo — checklist e decisões mínimas preparados; advogado especializado ainda precisa aprovar antes do lançamento comercial."
+    },
+    {
+      "id": "P17",
+      "source_sections": "4.2, 5",
+      "title": "Subcausa por índice",
+      "description": "A classificação geral permite fragilidade por índice sem pergunta frágil (por exemplo, só atenção não alcança 60%, mas combinações com perguntas frágeis de peso 2 em Conversão podem alcançar). A tabela diz que Q17 e Q20 só são secundários, enquanto 6.2 os admite como subcausas principais; precedência não explicitada.",
+      "status": "resolvido — seleção da subcausa separada da classificação da camada; limite matemático de Q20 documentado."
+    },
+    {
+      "id": "P18",
+      "source_sections": "2/Q10, 4.2, 5",
+      "title": "Amostra de 3 a 4",
+      "description": "Q10 tem nível ajustado atenção, inclusive sólido e frágil. Com Q12 frágil, o índice estrutural chega a 70%; falta confirmar se o teto de atenção limita apenas Q10 ou toda a categoria.",
+      "status": "resolvido — teto de atenção aplica-se apenas a Q10; Q12 continua pontuando normalmente."
+    },
+    {
+      "id": "P19",
+      "source_sections": "0, 9",
+      "title": "Desvios e ciência",
+      "description": "Seção 0 registra decisões revertida/substituída/aplicada por padrão e necessidade de ciência, mas não contém evidência da ciência ou aprovação posterior.",
+      "status": "resolvido — aprovação global e ciência dos desvios registradas em approval_record."
+    },
+    {
+      "id": "P20",
+      "source_sections": "4.8, 7.1",
+      "title": "Secundários na visão geral",
+      "description": "A linha Hoje deve incluir secundários segundo 4.8; os templates 7.1 não especificam como anexá-los. Preservado sem inventar formato.",
+      "status": "resolvido — formato e deduplicação dos secundários definidos."
+    },
+    {
+      "id": "P21",
+      "source_sections": "7.4, 7.9",
+      "title": "Primeira ação de atenção",
+      "description": "Várias frases de atenção não têm trecho vale nem primeira ação própria. Passo 1 exige primeira ação; o fallback é previsto só quando nenhum achado existe.",
+      "status": "resolvido — frases de atenção revisadas para conter primeira ação."
+    },
+    {
+      "id": "P22",
+      "source_sections": "4.9, 7.1",
+      "title": "Atenção estrutural versus risco",
+      "description": "Não está explícito se uma pergunta em atenção numa categoria frágil pode ocupar Atenção estrutural, nem como excluir achados já usados em Em risco dessa linha.",
+      "status": "resolvido — atenção estrutural exclui perguntas já usadas como risco e tem fallback definido."
+    },
+    {
+      "id": "P23",
+      "source_sections": "2/Q1",
+      "title": "Personalização por perfil",
+      "description": "Q1 define tom dos textos e tipo de público, mas a fonte não fornece variantes B2B/B2C nem um mapeamento de personalização. Nenhum texto foi inventado.",
+      "status": "resolvido — variantes de introdução B2B, B2C e híbrida definidas sem alterar pontuação."
+    }
+  ],
+  "sample_rules": {
+    "question_id": "Q10",
+    "depends_on": [
+      "Q10a",
+      "Q3"
+    ],
+    "cases": [
+      {
+        "alternative_positions": [
+          1,
+          4
+        ],
+        "scored": false,
+        "structural_layer_reading": "sem leitura",
+        "source": "Q10a em 1 a 2, ou em \"não sei\": Q10 não pontua. A camada Captação estrutural fica sem leitura."
+      },
+      {
+        "alternative_positions": [
+          2
+        ],
+        "scored": true,
+        "effective_level": "atenção",
+        "source": "Frágil vira atenção, e sólido também vira atenção. O texto usa \"nas suas últimas [n] vendas\".",
+        "text_policy": "Não usar [n] nem [parte]. Exibir “nas suas últimas três ou quatro vendas” apenas se a frase precisar mencionar a amostra; preferir não exibir risco de concentração nessa faixa."
+      },
+      {
+        "alternative_positions": [
+          3
+        ],
+        "scored": true,
+        "level_policy": "critério completo",
+        "text_policy": "Q10 pode gerar risco de dependência somente com Q10a=5 ou mais e alternativa Q10=3; usar apenas a faixa “80% ou mais”, nunca quantidade ou percentual exato."
+      }
+    ],
+    "window": {
+      "default_source": "últimos três meses, salvo indicação",
+      "long_cycle_months": 6,
+      "dynamic_period": {
+        "Q3_positions": {
+          "1": "últimos três meses",
+          "2": "últimos três meses",
+          "3": "últimos seis meses"
+        },
+        "applies_to": [
+          "Q10",
+          "Q10a"
+        ]
+      }
+    },
+    "limitation_source": "Indicações de uma mesma pessoa ou empresa contam como uma origem.",
+    "approved_decision": {
+      "id": "P18",
+      "sample_band": "Q10a = 3 a 4 fechamentos",
+      "rule": [
+        "Aplicar o teto de atenção somente ao nível individual de Q10; converter qualquer nível original de Q10 (sólido, atenção ou frágil) em atenção.",
+        "Não limitar o índice nem a classificação da camada Captação estrutural; Q12 continua sendo pontuada normalmente.",
+        "Q10 não pode gerar risco de dependência de origem nessa faixa de amostra.",
+        "Se Q12 estiver frágil, aplicar normalmente a regra independente de Q12: a combinação de Q10 em atenção com Q12 frágil pode gerar risco estrutural atribuído a Q12, e a camada pode ficar frágil pelo índice.",
+        "Se Q12 não estiver frágil, não criar risco estrutural apenas pela concentração indicada em Q10 nessa faixa de amostra."
+      ],
+      "status": "aprovado"
+    }
+  },
+  "monthly_review_rule": {
+    "question_id": "Q22",
+    "alternative_position": 2,
+    "depends_on": [
+      "Q22a",
+      "Q3"
+    ],
+    "solid_if": {
+      "any": [
+        {
+          "question_id": "Q22a",
+          "alternative_position": 1
+        },
+        {
+          "question_id": "Q3",
+          "alternative_position": 3
+        }
+      ]
+    },
+    "otherwise_level": "atenção",
+    "unknown_volume_source": "Com \"não sei\", a regra usa apenas o ciclo.",
+    "low_volume_maximum": 20,
+    "validation_status": "hipótese a validar"
+  },
+  "consistency_checks": [
+    {
+      "question_ids": [
+        "Q10",
+        "Q23"
+      ],
+      "alternative_positions": [
+        4,
+        1
+      ],
+      "text_entry_id": "7.7.item.1",
+      "changes_score": false
+    },
+    {
+      "question_ids": [
+        "Q21",
+        "Q23"
+      ],
+      "alternative_positions": [
+        1,
+        4
+      ],
+      "text_entry_id": "7.7.item.2",
+      "changes_score": false
+    },
+    {
+      "question_ids": [
+        "Q23"
+      ],
+      "level": "frágil",
+      "text_entry_id": "7.7.item.3",
+      "changes_score": false
+    }
+  ],
+  "report_selection_rules": [
+    {
+      "id": "P03",
+      "scope": "respostas frágeis fora do gargalo, secundário ou risco estrutural",
+      "precedence": [
+        "gargalo operacional principal: usar o bloco específico do gargalo",
+        "gargalo operacional secundário: usar o texto/bloco específico de secundário",
+        "risco estrutural: usar o bloco específico de risco",
+        "resposta frágil não absorvida por nenhum dos itens anteriores: usar a frase correspondente da seção 7.4B",
+        "resposta em atenção: usar a frase da seção 7.4"
+      ],
+      "deduplication": "Uma mesma pergunta aparece uma única vez no relatório; aplicar somente o bloco de maior precedência.",
+      "evidence_constraint": "A frase deve corresponder à alternativa realmente escolhida. Não inferir comportamento relatado quando a resposta for 'não sei'.",
+      "status": "aprovado"
+    }
+  ],
+  "subcause_selection_rule": {
+    "id": "P17",
+    "scope": "camadas operacionais classificadas como frágeis pelo índice",
+    "rule": [
+      "Classificar a camada independentemente da seleção da subcausa.",
+      "Se a camada operacional for frágil, escolher a primeira pergunta frágil elegível na ordem operational_subcause_order.",
+      "Q17 pode ser subcausa principal se a camada Conversão já estiver frágil pelo índice, e Q18/Q16/Q19 não forem frágeis.",
+      "Q17 e Q20 nunca geram gargalo isoladamente.",
+      "Com a composição e os pesos atuais, Q20 não pode ser a primeira subcausa de uma camada Conversão frágil por índice: mesmo com as quatro perguntas anteriores em atenção e Q20 frágil, o índice fica abaixo de 60%. Q20 pode aparecer como secundária quando outra pergunta anterior for a subcausa principal.",
+      "Se não houver pergunta frágil elegível, apresentar fragilidade combinada da camada, sem atribuir causa individual."
+    ],
+    "status": "aprovado"
+  },
+  "secondary_display_template": {
+    "operational": "Secundário — {layer}: {evidence}. Primeiro passo: {first_action}. Detalhes no bloco principal.",
+    "selection": "Até dois achados frágeis adicionais da mesma camada do gargalo principal, excluindo a subcausa principal, pela ordem operational_subcause_order.",
+    "deduplication": "Uma pergunta não pode aparecer simultaneamente como principal, secundária, sintoma ou outro ponto de atenção."
+  },
+  "ordering_rules": {
+    "structural_risks": [
+      "maior peso entre perguntas frágeis da categoria (desc)",
+      "índice da categoria (desc)",
+      "ordem fixa Oferta, Captação, Gestão",
+      "ordem structural_subcause_order"
+    ],
+    "structural_attention": [
+      "maior peso da pergunta (desc)",
+      "índice da categoria (desc)",
+      "ordem fixa Oferta, Captação, Gestão",
+      "ordem structural_subcause_order",
+      "ID da pergunta (ascendente)"
+    ],
+    "other_attention": [
+      "operacional antes de estrutural",
+      "maior peso (desc)",
+      "ordem operacional Oferta, Captação, Presença digital, Conversão; depois estrutural Oferta, Captação, Gestão",
+      "ordem de subcausa da categoria",
+      "ID da pergunta (ascendente)"
+    ],
+    "step_2_uncertainty": [
+      "avisos de inconsistência ativos, na ordem 7.7",
+      "Q10 sem leitura ou origem desconhecida",
+      "Q21 sem conhecimento do custo",
+      "Q23 sem registro ou com estimativas",
+      "demais respostas “não sei/não acompanho/não consigo avaliar”, por peso desc e prioridade da camada",
+      "fallback padrão"
+    ],
+    "stable_tie_break": "Quando todos os critérios anteriores empatarem, ordenar pelo identificador Q em ordem alfanumérica crescente."
+  },
+  "structural_attention_rule": {
+    "candidate_levels": [
+      "atenção",
+      "frágil"
+    ],
+    "exclude_question_ids": "Todas as perguntas já representadas por um risco estrutural exibido.",
+    "selection": "Aplicar ordering_rules.structural_attention.",
+    "if_empty": "Omitir a linha Atenção estrutural adicional; não criar uma mensagem de ausência se já houver riscos estruturais.",
+    "if_category_has_risk": "Uma pergunta distinta da mesma categoria pode aparecer como atenção estrutural, desde que não seja a pergunta que fundamenta o risco e esteja em atenção ou frágil sem gerar outro risco."
+  },
+  "profile_personalization": {
+    "question_id": "Q1",
+    "applies_to": "frase introdutória do relatório; não altera pontuação, regras nem evidências.",
+    "variants": {
+      "1": "Como sua empresa vende para outras empresas, este diagnóstico observa como sua oferta, captação e processo comercial se conectam à decisão de compra de outras organizações.",
+      "2": "Como sua empresa vende ao consumidor final, este diagnóstico observa como sua oferta, captação e processo de compra se conectam à decisão do cliente.",
+      "3": "Como sua empresa atende tanto outras empresas quanto consumidores finais, este diagnóstico considera os dois contextos sem presumir que o processo de compra seja igual."
+    },
+    "constraint": "Não alterar pronomes, evidências ou afirmações específicas de outras perguntas com base apenas em Q1."
+  },
+  "calibration_register": {
+    "status": "provisório; não validado empiricamente",
+    "production_baseline": {
+      "fragile_index_percent": 60,
+      "low_monthly_contact_cutoff": 20,
+      "question_weights": {
+        "Q6": 3,
+        "Q7": 1,
+        "Q8": 2,
+        "Q9": 2,
+        "Q10": 3,
+        "Q11": 2,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 2,
+        "Q15": 2,
+        "Q16": 3,
+        "Q17": 2,
+        "Q18": 3,
+        "Q19": 3,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 2,
+        "Q23": 2,
+        "Q24": 2
+      },
+      "q10_minimum_closed_customers": 5,
+      "q2_ticket_bands": "faixas revisadas sem sobreposição"
+    },
+    "decision": "Manter os parâmetros da versão 3.1 como baseline da primeira versão, sem afirmar validade científica. Não ajustar por intuição após poucos casos.",
+    "validation_protocol": [
+      "Aplicar o instrumento a pelo menos 20 empresas de segmentos e ciclos diferentes como rodada exploratória; buscar pelo menos 5 casos por faixa de ciclo quando viável.",
+      "Fazer entrevista cognitiva: pedir que a pessoa explique com suas palavras cada pergunta e por que escolheu a alternativa.",
+      "Comparar o diagnóstico com análise independente de um consultor que conheça a operação; registrar concordância e divergências por camada.",
+      "Revisar abandono por pergunta, compreensão e frequência de respostas “não sei”.",
+      "Só alterar pesos, 60%, corte de 20 ou amostra de Q10 com registro da evidência, impacto nos casos de regressão e nova versão do motor."
+    ],
+    "not_a_claim": "A amostra exploratória não transforma o diagnóstico em instrumento cientificamente validado."
+  },
+  "privacy_launch_gate": {
+    "status": "especificação operacional preparada; aprovação jurídica externa obrigatória pendente",
+    "minimum_design_decisions": {
+      "data_minimization": "Coletar apenas dados necessários para autenticação, pagamento e entrega do diagnóstico. Não coletar CPF/CNPJ ou telefone no questionário salvo exigência comprovada do provedor/obrigação legal.",
+      "payment": "Dados de cartão e pagamento permanecem no provedor de pagamento; a plataforma guarda apenas identificador da transação, status e dados estritamente necessários.",
+      "answers": "Associar respostas ao identificador interno da conta; limitar acesso administrativo e registrar acessos.",
+      "purposes": "Separar geração do diagnóstico, suporte, comunicações comerciais e uso para validação. Marketing e validação não são condição para entregar o produto.",
+      "retention": "Definir prazo por categoria com jurídico antes do lançamento; não inventar prazo legal no código. Implementar exclusão/anonimização e política de backup após aprovação.",
+      "security": "HTTPS, RLS por usuário, privilégios mínimos, segredos somente no servidor, backups protegidos, logs sem respostas sensíveis e plano de incidentes.",
+      "cookies": "Só instalar rastreamento não essencial após escolha válida de consentimento; oferecer gestão e retirada de consentimento.",
+      "providers": "Listar hospedagem, autenticação, pagamento, e-mail, analytics e IA (se houver), regiões de processamento, contratos e transferências internacionais."
+    },
+    "mandatory_signoff": [
+      "Advogado especializado aprova aviso de privacidade, bases legais por finalidade, papéis controlador/operador, contratos, retenção, direitos, cookies e incidentes.",
+      "Confirmar necessidade de encarregado e relatório de impacto conforme o tratamento real.",
+      "Executar teste de RLS e exclusão de conta/respostas antes de abrir vendas."
+    ],
+    "launch_blocker": true
+  },
+  "approval_record": {
+    "date": "2026-12-09",
+    "scope": "O usuário aprovou expressamente todas as alterações necessárias para resolver as pendências do questionário e do motor, sem solicitar aprovação individual a cada decisão.",
+    "covers_existing_deviations": [
+      "Decisão 8 revertida (Q7 permanece no índice)",
+      "Decisão 13 substituída (Q18 cobre também compras não concluídas)",
+      "Decisão 12 aplicada pelo padrão (Q21 “não sei” é frágil)"
+    ],
+    "status": "ciência e aprovação global registradas; manter histórico de versão."
+  },
+  "answer_evidence_variants": {
+    "Q7": {
+      "3": "Muitos contatos não conseguem dizer o que procuram, mesmo depois da explicação.",
+      "4": "Você não tem como avaliar se os contatos conseguem dizer o que procuram."
+    },
+    "Q11": {
+      "3": "O volume de contatos caiu e não voltou ao nível anterior.",
+      "4": "Você não acompanha o volume de contatos novos.",
+      "5": "Você reduziu o volume de propósito, com critério definido e registrado."
+    },
+    "Q14": {
+      "3": "Quem procura a empresa encontra pouco material que mostre o que ela faz.",
+      "4": "Você não sabe o que aparece quando alguém procura a empresa."
+    },
+    "Q15": {
+      "3": "Em alguns canais, o cliente não encontra um caminho para falar com a empresa.",
+      "4": "Você não sabe quais canais oferecem um caminho de contato."
+    },
+    "Q17": {
+      "3": "Não há etapas-chave definidas: cada venda acontece de um jeito.",
+      "4": "Você não sabe dizer se há etapas-chave definidas no processo."
+    },
+    "Q20": {
+      "4": "Você raramente verifica se o pedido cabe no que a empresa atende.",
+      "5": "Você não tem critérios definidos para verificar se o pedido cabe no que a empresa atende."
+    },
+    "Q22": {
+      "3": "Você analisa os números só quando algo muda ou aparece um problema.",
+      "4": "Você raramente ou nunca analisa os números de captação e vendas."
+    },
+    "Q23": {
+      "3": "Você consegue responder apenas em parte e depende de estimativas.",
+      "4": "Você não consegue responder aos números do último mês sem montar as informações na hora."
+    },
+    "Q24": {
+      "4": "Você decide sobre canais pelo que sente no momento.",
+      "5": "Você não revisa os canais atuais."
+    },
+    "Q6": {
+      "4": "Os clientes quase sempre escolhem pelo preço, e há pouca diferença que consigam perceber.",
+      "5": "Você não sabe por que os clientes escolhem, porque não pergunta."
+    },
+    "Q8": {
+      "5": "Você não sabe dizer se há contatos fora do perfil que deveriam ser recusados."
+    },
+    "Q9": {
+      "3": "O combinado não fica registrado por escrito.",
+      "4": "Você não sabe dizer se o escopo e o preço ficam claros para os dois lados."
+    },
+    "Q10": {
+      "1": "A origem mais citada representa menos da metade dos clientes que fecharam.",
+      "2": "A origem mais citada representa de metade a menos de 80% dos clientes que fecharam.",
+      "3": "A origem mais citada concentra 80% ou mais dos clientes que fecharam.",
+      "4": "Você não sabe de onde vieram os clientes que fecharam."
+    },
+    "Q13": {
+      "3": "Você só percebe a queda quando ela já pesa no caixa ou na agenda.",
+      "4": "Você não acompanha a entrada de contatos e, por isso, não consegue identificar uma queda."
+    },
+    "Q16": {
+      "1": "Você costuma responder no mesmo dia útil, em poucas horas.",
+      "2_short": "Você costuma responder em até dois dias úteis; para o ciclo curto, esse prazo foi classificado como atenção.",
+      "2_medium_long": "Você costuma responder em até dois dias úteis; para o ciclo médio ou longo, esse prazo foi classificado como sólido.",
+      "3_short": "Você costuma responder de três dias úteis a uma semana; para o ciclo curto, esse prazo foi classificado como frágil.",
+      "3_medium_long": "Você costuma responder de três dias úteis a uma semana; para o ciclo médio ou longo, esse prazo foi classificado como atenção.",
+      "4": "Você costuma responder depois de mais de uma semana ou quando sobra tempo.",
+      "5_short": "Você não acompanha o tempo de primeiro retorno; em um ciclo curto, essa falta de acompanhamento foi classificada como frágil.",
+      "5_medium_long": "Você não acompanha o tempo de primeiro retorno; em um ciclo médio ou longo, essa falta de acompanhamento foi classificada como atenção."
+    },
+    "Q18": {
+      "3": "Você não acompanha os interessados, propostas ou compras que não foram concluídos, e o contato se perde.",
+      "4": "Você não sabe quantos interessados, propostas ou compras ficaram sem retorno."
+    },
+    "Q19": {
+      "3": "Você só descobre o motivo da perda quando o cliente comenta.",
+      "4": "Você não tem como saber o motivo de uma venda ou proposta que não se concretizou."
+    },
+    "Q21": {
+      "2": "Você tem uma estimativa aproximada do custo, sem cálculo.",
+      "3": "Você sabe quanto gasta em captação, mas não inclui o tempo nem relaciona o gasto aos clientes conquistados.",
+      "4": "Você não sabe quanto custa conquistar um cliente."
+    },
+    "Q12": {
+      "4": "As ações para atrair clientes acontecem pontualmente, quando sobra tempo ou dinheiro."
+    }
+  },
+  "q10_copy_policy": {
+    "q10a_1_or_4": "Q10 não é exibida nem pontuada; mostrar mensagem de sem leitura da seção 7.7.",
+    "q10a_2": "Q10 efetiva em atenção; não exibir concentração como risco; evitar [n] exato.",
+    "q10a_3_q10_3": "Exibir “80% ou mais”; não inferir número de vendas nem percentual exato.",
+    "q10a_3_q10_4": "Exibir risco de origem desconhecida, não dependência."
+  },
+  "q21_copy_policy": {
+    "do_not_infer": "Q21 não coleta valor monetário de CAC. Não afirmar CAC alto/baixo nem margem. Q2 é apenas contexto de ticket.",
+    "q2_5": "Se ticket varia, orientar análise venda a venda."
+  },
+  "q22_copy_policy": {
+    "monthly_solid": "Q22=mensal é sólido quando Q22a=até 20 ou Q3=ciclo longo; se Q22a=desconhecido, usar apenas Q3.",
+    "cutoff_status": "20 contatos/mês é parâmetro provisório de primeira versão, não referência universal."
+  },
+  "rendering_contract": {
+    "answers_are_positions": "Todas as respostas armazenadas como posições 1-based das alternativas.",
+    "evidence": "Antes de renderizar qualquer bloco, substituir o campo Evidências/O que as respostas mostram pela frase answer_evidence_variants[questionId][position], quando existir. Nunca concatenar duas alternativas incompatíveis.",
+    "q16": "Usar variante que combina posição Q16 e ciclo Q3.",
+    "q10": "Usar q10Period em Q10 e Q10a; exibir somente “80% ou mais” quando aplicável; não exibir números exatos de vendas nem percentuais exatos.",
+    "q21": "Substituir [faixa de ticket da Q2] por dynamicContext.q2TicketBand; não inferir CAC nem margem.",
+    "q8": "Substituir o escopo geográfico pelo texto da alternativa Q5B; não inferir rentabilidade.",
+    "q18": "Quando Q4=4, adaptar a evidência para carrinhos/compras iniciadas, sem mencionar atendente ou retorno humano.",
+    "placeholders": "Nenhum placeholder deve chegar ao usuário final; se não houver dado para preencher, reescrever a frase de forma neutra ou omitir."
+  },
+  "flow_count_policy": {
+    "main_items": 25,
+    "conditional_auxiliary_items": [
+      "Q10a",
+      "Q22a"
+    ],
+    "maximum_technical_prompts": 27,
+    "progress": "calcular total de etapas visíveis a partir do roteamento atual; atualizar quando Q5, Q4 e Q10a definirem perguntas que serão omitidas; não usar um contador fixo."
+  }
+}

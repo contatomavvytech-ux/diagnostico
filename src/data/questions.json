@@ -1,0 +1,1270 @@
+{
+  "metadata": {
+    "version": "3.1",
+    "source_file": "diagnostico-aquisicao-digital-v3-1.md",
+    "source_sha256": "44a16c731293a38e8e37ac95c2aa952f943967f7d0684c05b41403fc1990689d",
+    "identifier_policy": "Identificadores de perguntas e testes T1–T10 são originais. IDs de alternativas, textos, regras e perfis são técnicos, baseados em posição na fonte; não são identificadores originais.",
+    "status": "especificação consolidada; motor de referência e suíte de regressão incluídos; validação empírica e aprovação jurídica externas pendentes",
+    "last_decision_update": "2026-12-09",
+    "user_approval_scope": "aprovação global das alterações concedida em 2026-12-09"
+  },
+  "declared_total": 25,
+  "observed_total": 27,
+  "source_sections": [
+    {
+      "id": "2",
+      "title": "Perguntas",
+      "source_line": 39,
+      "source_markdown": "## 2. Perguntas\n\nCada alternativa traz seu nível: sólido, atenção ou frágil. Os pesos são de 1 a 3.\n\n### 2.1 Perfil (não pontuam)\n\n**Q1.** Como sua empresa vende?\n- Para outras empresas (B2B)\n- Para o consumidor final (B2C)\n- Para os dois\n\n*Uso:* tom dos textos e tipo de público.\n\n**Q2.** Qual é o ticket médio da sua venda?\n- Até R$ 300\n- De R$ 300 a R$ 3.000\n- De R$ 3.000 a R$ 30.000\n- Acima de R$ 30.000\n- Varia tanto que não há média\n\n*Uso:* interpretação do custo em Q21. Se a resposta for \"varia tanto\", a leitura do custo é feita venda a venda. As faixas são provisórias e serão calibradas na validação.\n\n**Q3.** Quanto tempo leva, em média, do primeiro contato até o fechamento?\n- Até uma semana (ciclo curto)\n- De uma a quatro semanas (ciclo médio)\n- Mais de um mês (ciclo longo)\n\n*Uso:* janela de Q10 (seis meses no ciclo longo) e leitura de Q16 e Q22.\n\n**Q4.** Quem atende e fecha as vendas hoje?\n- Eu mesmo\n- Eu e outras pessoas, sem função comercial definida\n- Uma equipe comercial dedicada\n- Ninguém faz o atendimento: o cliente compra sozinho, com ou sem atendimento automatizado\n\n*Uso:* a quarta opção remove Q16 e Q20 do fluxo.\n\n**Q5.** Seus clientes encontram sua empresa pela internet?\n- Sim, a maior parte chega por busca, redes sociais ou anúncios\n- Sim, uma parte relevante chega assim\n- Não, chegam principalmente por outros caminhos\n\n*Uso:* ativa o módulo de presença digital (Q14 e Q15) nas duas primeiras opções.\n\n**Q5B.** Onde está a maior parte dos seus clientes?\n- No bairro ou na cidade onde atuo\n- Em uma região, com várias cidades\n- Em todo o país, de forma remota ou por envio\n- Em mais de um país\n\n*Uso:* escopo esperado para Q8 e texto de risco de público.\n\n### 2.2 Oferta e clareza\n\n**Q6 · estrutural · peso 3.** Nos últimos três meses, por que os clientes que fecharam escolheram você?\n- Citaram um motivo específico do que eu entrego, e os motivos se repetem: *sólido*\n- Citaram motivos diferentes, sem um padrão: *atenção*\n- Quase sempre foi preço, mesmo com diferenças claras no meu trabalho: *atenção*\n- Quase sempre foi preço, e há pouca diferença que o cliente consiga perceber: *frágil*\n- Não sei, porque não pergunto: *frágil*\n\n**Q7 · operacional · peso 1.** Dos contatos novos do último mês, quantos conseguem dizer o que procuram?\n- A maioria chega sabendo o que procura: *sólido*\n- Muitos precisam de explicação, mas conseguem dizer o que procuram: *atenção*\n- Muitos não conseguem dizer, mesmo depois da explicação: *frágil*\n- Não tenho como avaliar: *frágil*\n\n**Q8 · estrutural · peso 2.** Nos últimos três meses, você recusou ou deixou de atender algum contato por não ser o público que quer atender?\n- Sim, com uma regra clara para recusar contatos fora do perfil: *sólido*\n- Atendo dentro de um escopo definido e recuso o que está fora: *sólido*\n- Sim, mas decido caso a caso, sem critério: *atenção*\n- Não, atendo qualquer contato, sem recorte: *atenção*\n- Não sei dizer: *frágil*\n\n**Q9 · operacional · peso 2.** Quando um cliente pede proposta ou quer comprar, o que é combinado fica claro para os dois lados?\n- Sim: a proposta tem escopo e preço claros, padrão ou sob medida: *sólido*\n- Costumo ter dúvidas sobre escopo ou preço, e elas aparecem com frequência: *atenção*\n- O combinado não fica registrado por escrito: *frágil*\n- Não sei dizer: *frágil*\n\n### 2.3 Captação de demanda\n\n**Q10 · estrutural · peso 3.** Dos clientes que fecharam no período, qual parte veio da origem que mais trouxe clientes?\n\n*Passo prévio, Q10a:* quantos clientes fecharam no período? (1 a 2 · 3 a 4 · 5 ou mais · não sei)\n\n- Menos da metade: *sólido*\n- De metade a menos de 80%: *atenção*\n- 80% ou mais, inclusive quando todos vieram de uma origem só: *frágil*\n- Não sei de onde vieram: *frágil*\n\n*Regra de amostra:*\n- **Q10a em 1 a 2, ou em \"não sei\":** Q10 não pontua. A camada Captação estrutural fica sem leitura, e o resultado diz que não há dados suficientes para avaliar a origem.\n- **Q10a em 3 a 4:** o nível máximo é atenção. Frágil vira atenção, e sólido também vira atenção. O texto usa \"nas suas últimas [n] vendas\".\n- **Q10a em 5 ou mais:** critério completo.\n- **Indicações:** indicações de uma mesma pessoa ou empresa contam como uma origem. Isso é limitação declarada.\n\n**Q11 · operacional · peso 2.** Nos últimos seis meses, como foi o volume de contatos novos?\n- Estável ou crescente, sem quedas grandes: *sólido*\n- Oscilou bastante, com meses quase sem contatos: *atenção*\n- Caiu e não voltou ao nível anterior: *frágil*\n- Não acompanho esse volume: *frágil*\n\n*Caso especial:* se a queda foi reduzida de propósito, com critério escrito, para priorizar capacidade, margem ou qualidade, a resposta é sólida. Se Q20 estiver frágil, essa opção não é aceita como sólida e vira atenção.\n\n**Q12 · estrutural · peso 2.** Como são planejadas as ações para atrair clientes (anúncios, conteúdo, parcerias, eventos, prospecção)?\n- Ações planejadas para o período, com metas e acompanhamento: *sólido*\n- Ações definidas, mas sem metas claras: *atenção*\n- Não faço ações intencionais; a demanda aparece sozinha: *atenção*\n- Ações pontuais, quando sobra tempo ou dinheiro: *frágil*\n\n**Q13 · operacional · peso 2.** Quando sua principal fonte de contatos diminui, como você percebe e reage?\n- Percebo rápido e já tenho alternativas testadas: *sólido*\n- Percebo, mas leva semanas para reagir: *atenção*\n- Só percebo quando a queda já pesa no caixa ou na agenda: *frágil*\n- Não acompanho a entrada de contatos, então não consigo identificar a queda: *frágil*\n\n### 2.4 Presença digital (subcategoria de Captação; ativa se Q5 for a primeira ou a segunda opção)\n\n**Q14 · operacional · peso 2.** Quando alguém procura sua empresa no Google ou nas redes, o que encontra?\n- Informações atualizadas: o que você faz, como contratar ou comprar e um caminho para falar com você: *sólido*\n- Informações, mas incompletas ou desatualizadas: *atenção*\n- Pouco material, sem deixar claro o que você faz: *frágil*\n- Não sei o que aparece: *frágil*\n\n**Q15 · operacional · peso 2.** Em quais canais em que sua empresa aparece há um caminho para falar com você?\n- Todos os canais levam ao mesmo contato principal, claro e visível: *sólido*\n- Na maioria dos canais há um caminho de contato, mas não em todos: *atenção*\n- Em alguns canais; nos demais, o cliente precisa procurar: *frágil*\n- Não sei quais canais têm contato: *frágil*\n\n### 2.5 Conversão e relacionamento\n\n**Q16 · operacional · peso 3.** Nos últimos três meses, em quanto tempo você costuma responder a um contato novo?\n\nA leitura depende do ciclo (Q3):\n\n| Resposta | Ciclo curto | Ciclo médio ou longo |\n|---|---|---|\n| No mesmo dia útil, em poucas horas | sólido | sólido |\n| Em até dois dias úteis | atenção | sólido |\n| De três dias úteis a uma semana | frágil | atenção |\n| Mais de uma semana, ou quando sobra tempo | frágil | frágil |\n| Não acompanho esse tempo | frágil | atenção |\n\n**Q17 · operacional · peso 2.** Existe um caminho com etapas-chave definidas, do primeiro contato até o fechamento?\n- Sim, há etapas-chave definidas, e o caminho pode variar conforme o caso: *sólido*\n- Há etapas, mas as etapas-chave nem sempre são seguidas: *atenção*\n- Não há etapas-chave: cada venda acontece de um jeito: *frágil*\n- Não sei dizer: *frágil*\n\n**Q18 · operacional · peso 3.** Nos últimos três meses, o que acontece com os interessados, propostas ou compras que não se concluíram?\n- Têm um acompanhamento definido, com data ou gatilho de retorno: *sólido*\n- Acompanho alguns, mas sem critério: *atenção*\n- Não acompanho: o contato ou a compra se perde: *frágil*\n- Não sei quantos ficaram sem retorno: *frágil*\n\n*Substitui a antiga Q18-A.* Cobre conversas, propostas e carrinhos, para que a mesma pergunta sirva a modelos com e sem atendimento humano.\n\n**Q19 · operacional · peso 3.** Quando uma venda ou proposta não se concretiza, você sabe o motivo?\n- Sim, registro o motivo e reviso os casos: *sólido*\n- Sei o motivo na maioria das vezes, mas não registro: *atenção*\n- Descubro só quando o cliente comenta: *frágil*\n- Não tenho como saber: *frágil*\n\n**Q20 · operacional · peso 2.** Antes de montar uma proposta, você verifica se o pedido está dentro do que você atende?\n- Sim, sempre, com critérios definidos para aceitar ou recusar: *sólido*\n- Em cotações, acompanho as propostas enviadas e o motivo de cada perda: *sólido*\n- Atendo todos os pedidos da mesma forma: *atenção*\n- Raramente verifico, e acabo montando proposta para pedidos que não cabem: *frágil*\n- Não tenho esse critério: *frágil*\n\n### 2.6 Gestão e mensuração (todas estruturais)\n\n**Q21 · estrutural · peso 3.** Você sabe quanto custa, em média, conquistar um cliente novo, incluindo o tempo de quem prospecta e faz propostas?\n- Sim, calculo com base em registros de gastos e de tempo: *sólido*\n- Tenho uma estimativa aproximada, sem cálculo: *atenção*\n- Sei quanto gasto em captação, mas não considero o tempo nem relaciono com os clientes: *atenção*\n- Não sei: *frágil*\n\n*Uso:* a pontuação mede se a empresa conhece o custo, não se o custo é alto. A leitura do valor depende do ticket (Q2) e fica no texto. Quem não tem gasto direto de captação calcula pelo tempo, e a opção de estimativa cobre esse caso.\n\n**Q22 · estrutural · peso 2.** Com que frequência você analisa os números de captação e vendas?\n- Semanalmente ou mais: *sólido*\n- Mensalmente: *sólido* se o volume for baixo (Q22a) ou o ciclo for longo (Q3); *atenção* nos demais casos\n- Só quando algo muda ou aparece um problema: *frágil*\n- Raramente ou nunca: *frágil*\n\n*Passo prévio, Q22a:* quantos contatos novos chegam por mês, em média? (até 20 · mais de 20 · não sei)\n\n*Limite de volume baixo:* até 20 contatos por mês. **(hipótese a validar)** Com \"não sei\", a regra usa apenas o ciclo.\n\n**Q23 · estrutural · peso 2.** Se alguém pedisse agora os números do último mês (contatos, origens e vendas), você conseguiria responder sem montar nada na hora?\n- Sim, com registro pronto: *sólido*\n- Sim, mas preciso juntar informações de mais de um lugar: *atenção*\n- Só em parte, com estimativas: *frágil*\n- Não consigo responder: *frágil*\n\n**Q24 · estrutural · peso 2.** Quando um canal ou uma ação para de dar resultado, o que você faz?\n- Tenho um critério definido, com prazo e número, e aplico: *sólido*\n- Tenho um critério, mas nem sempre aplico: *atenção*\n- Não testo canais novos, mas revejo os atuais: *atenção*\n- Decido pelo que sinto naquele momento: *frágil*\n- Não reviso os atuais: *frágil*\n\n---\n\n"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "Perfil (não pontuam)",
+      "layer": null,
+      "scored": false,
+      "weight": null,
+      "prompt": "Como sua empresa vende?",
+      "source_markdown": "**Q1.** Como sua empresa vende?\n- Para outras empresas (B2B)\n- Para o consumidor final (B2C)\n- Para os dois\n\n*Uso:* tom dos textos e tipo de público.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Para outras empresas (B2B)",
+          "level": null,
+          "source_markdown": "- Para outras empresas (B2B)"
+        },
+        {
+          "position": 2,
+          "text": "Para o consumidor final (B2C)",
+          "level": null,
+          "source_markdown": "- Para o consumidor final (B2C)"
+        },
+        {
+          "position": 3,
+          "text": "Para os dois",
+          "level": null,
+          "source_markdown": "- Para os dois"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q2",
+      "category": "Perfil (não pontuam)",
+      "layer": null,
+      "scored": false,
+      "weight": null,
+      "prompt": "Qual é o ticket médio da sua venda?",
+      "source_markdown": "**Q2.** Qual é o ticket médio da sua venda?\n- Até R$ 299,99\n- De R$ 300,00 a R$ 2.999,99\n- De R$ 3.000,00 a R$ 29.999,99\n- R$ 30.000,00 ou mais\n- Varia tanto que não há média\n\n*Uso:* contexto para interpretar o custo em Q21. As faixas são referências descritivas provisórias; não permitem concluir margem nem custo aceitável.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Até R$ 299,99",
+          "level": null,
+          "source_markdown": "- Até R$ 299,99"
+        },
+        {
+          "position": 2,
+          "text": "De R$ 300,00 a R$ 2.999,99",
+          "level": null,
+          "source_markdown": "- De R$ 300,00 a R$ 2.999,99"
+        },
+        {
+          "position": 3,
+          "text": "De R$ 3.000,00 a R$ 29.999,99",
+          "level": null,
+          "source_markdown": "- De R$ 3.000,00 a R$ 29.999,99"
+        },
+        {
+          "position": 4,
+          "text": "R$ 30.000,00 ou mais",
+          "level": null,
+          "source_markdown": "- R$ 30.000,00 ou mais"
+        },
+        {
+          "position": 5,
+          "text": "Varia tanto que não há média",
+          "level": null,
+          "source_markdown": "- Varia tanto que não há média"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q3",
+      "category": "Perfil (não pontuam)",
+      "layer": null,
+      "scored": false,
+      "weight": null,
+      "prompt": "Quanto tempo leva, em média, do primeiro contato até o fechamento?",
+      "source_markdown": "**Q3.** Quanto tempo leva, em média, do primeiro contato até o fechamento?\n- Até uma semana (ciclo curto)\n- De uma a quatro semanas (ciclo médio)\n- Mais de um mês (ciclo longo)\n\n*Uso:* janela de Q10 (seis meses no ciclo longo) e leitura de Q16 e Q22.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Até uma semana (ciclo curto)",
+          "level": null,
+          "source_markdown": "- Até uma semana (ciclo curto)"
+        },
+        {
+          "position": 2,
+          "text": "De uma a quatro semanas (ciclo médio)",
+          "level": null,
+          "source_markdown": "- De uma a quatro semanas (ciclo médio)"
+        },
+        {
+          "position": 3,
+          "text": "Mais de um mês (ciclo longo)",
+          "level": null,
+          "source_markdown": "- Mais de um mês (ciclo longo)"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q4",
+      "category": "Perfil (não pontuam)",
+      "layer": null,
+      "scored": false,
+      "weight": null,
+      "prompt": "Quem atende e fecha as vendas hoje?",
+      "source_markdown": "**Q4.** Quem atende e fecha as vendas hoje?\n- Eu mesmo\n- Eu e outras pessoas, sem função comercial definida\n- Uma equipe comercial dedicada\n- Ninguém faz o atendimento: o cliente compra sozinho, com ou sem atendimento automatizado\n\n*Uso:* a quarta opção remove Q16 e Q20 do fluxo.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Eu mesmo",
+          "level": null,
+          "source_markdown": "- Eu mesmo"
+        },
+        {
+          "position": 2,
+          "text": "Eu e outras pessoas, sem função comercial definida",
+          "level": null,
+          "source_markdown": "- Eu e outras pessoas, sem função comercial definida"
+        },
+        {
+          "position": 3,
+          "text": "Uma equipe comercial dedicada",
+          "level": null,
+          "source_markdown": "- Uma equipe comercial dedicada"
+        },
+        {
+          "position": 4,
+          "text": "Ninguém faz o atendimento: o cliente compra sozinho, com ou sem atendimento automatizado",
+          "level": null,
+          "source_markdown": "- Ninguém faz o atendimento: o cliente compra sozinho, com ou sem atendimento automatizado"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q5",
+      "category": "Perfil (não pontuam)",
+      "layer": null,
+      "scored": false,
+      "weight": null,
+      "prompt": "Seus clientes encontram sua empresa pela internet?",
+      "source_markdown": "**Q5.** Seus clientes encontram sua empresa pela internet?\n- Sim, a maior parte chega por busca, redes sociais ou anúncios\n- Sim, uma parte relevante chega assim\n- Não, chegam principalmente por outros caminhos\n\n*Uso:* ativa o módulo de presença digital (Q14 e Q15) nas duas primeiras opções.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Sim, a maior parte chega por busca, redes sociais ou anúncios",
+          "level": null,
+          "source_markdown": "- Sim, a maior parte chega por busca, redes sociais ou anúncios"
+        },
+        {
+          "position": 2,
+          "text": "Sim, uma parte relevante chega assim",
+          "level": null,
+          "source_markdown": "- Sim, uma parte relevante chega assim"
+        },
+        {
+          "position": 3,
+          "text": "Não, chegam principalmente por outros caminhos",
+          "level": null,
+          "source_markdown": "- Não, chegam principalmente por outros caminhos"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q5B",
+      "category": "Perfil (não pontuam)",
+      "layer": null,
+      "scored": false,
+      "weight": null,
+      "prompt": "Onde está a maior parte dos seus clientes?",
+      "source_markdown": "**Q5B.** Onde está a maior parte dos seus clientes?\n- No bairro ou na cidade onde atuo\n- Em uma região, com várias cidades\n- Em todo o país, de forma remota ou por envio\n- Em mais de um país\n\n*Uso:* escopo esperado para Q8 e texto de risco de público.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "No bairro ou na cidade onde atuo",
+          "level": null,
+          "source_markdown": "- No bairro ou na cidade onde atuo"
+        },
+        {
+          "position": 2,
+          "text": "Em uma região, com várias cidades",
+          "level": null,
+          "source_markdown": "- Em uma região, com várias cidades"
+        },
+        {
+          "position": 3,
+          "text": "Em todo o país, de forma remota ou por envio",
+          "level": null,
+          "source_markdown": "- Em todo o país, de forma remota ou por envio"
+        },
+        {
+          "position": 4,
+          "text": "Em mais de um país",
+          "level": null,
+          "source_markdown": "- Em mais de um país"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q6",
+      "category": "Oferta e clareza",
+      "layer": "estrutural",
+      "scored": true,
+      "weight": 3,
+      "prompt": "Nos últimos três meses, por que os clientes que fecharam escolheram você?",
+      "source_markdown": "**Q6 · estrutural · peso 3.** Nos últimos três meses, por que os clientes que fecharam escolheram você?\n- Citaram um motivo específico do que eu entrego, e os motivos se repetem: *sólido*\n- Citaram motivos diferentes, sem um padrão: *atenção*\n- Quase sempre foi preço, mesmo com diferenças claras no meu trabalho: *atenção*\n- Quase sempre foi preço, e há pouca diferença que o cliente consiga perceber: *frágil*\n- Não sei, porque não pergunto: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Citaram um motivo específico do que eu entrego, e os motivos se repetem",
+          "level": "sólido",
+          "source_markdown": "- Citaram um motivo específico do que eu entrego, e os motivos se repetem: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Citaram motivos diferentes, sem um padrão",
+          "level": "atenção",
+          "source_markdown": "- Citaram motivos diferentes, sem um padrão: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Quase sempre foi preço, mesmo com diferenças claras no meu trabalho",
+          "level": "atenção",
+          "source_markdown": "- Quase sempre foi preço, mesmo com diferenças claras no meu trabalho: *atenção*"
+        },
+        {
+          "position": 4,
+          "text": "Quase sempre foi preço, e há pouca diferença que o cliente consiga perceber",
+          "level": "frágil",
+          "source_markdown": "- Quase sempre foi preço, e há pouca diferença que o cliente consiga perceber: *frágil*"
+        },
+        {
+          "position": 5,
+          "text": "Não sei, porque não pergunto",
+          "level": "frágil",
+          "source_markdown": "- Não sei, porque não pergunto: *frágil*"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q7",
+      "category": "Oferta e clareza",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 1,
+      "prompt": "Dos contatos novos do último mês, quantos conseguem dizer o que procuram?",
+      "source_markdown": "**Q7 · operacional · peso 1.** Dos contatos novos do último mês, quantos conseguem dizer o que procuram?\n- A maioria chega sabendo o que procura: *sólido*\n- Muitos precisam de explicação, mas conseguem dizer o que procuram: *atenção*\n- Muitos não conseguem dizer, mesmo depois da explicação: *frágil*\n- Não tenho como avaliar: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "A maioria chega sabendo o que procura",
+          "level": "sólido",
+          "source_markdown": "- A maioria chega sabendo o que procura: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Muitos precisam de explicação, mas conseguem dizer o que procuram",
+          "level": "atenção",
+          "source_markdown": "- Muitos precisam de explicação, mas conseguem dizer o que procuram: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Muitos não conseguem dizer, mesmo depois da explicação",
+          "level": "frágil",
+          "source_markdown": "- Muitos não conseguem dizer, mesmo depois da explicação: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não tenho como avaliar",
+          "level": "frágil",
+          "source_markdown": "- Não tenho como avaliar: *frágil*"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q8",
+      "category": "Oferta e clareza",
+      "layer": "estrutural",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Nos últimos três meses, você recusou ou deixou de atender algum contato por não ser o público que quer atender?",
+      "source_markdown": "**Q8 · estrutural · peso 2.** Nos últimos três meses, você recusou ou deixou de atender algum contato por não ser o público que quer atender?\n- Sim, com uma regra clara para recusar contatos fora do perfil: *sólido*\n- Atendo dentro de um escopo definido e recuso o que está fora: *sólido*\n- Sim, mas decido caso a caso, sem critério: *atenção*\n- Não, atendo qualquer contato, sem recorte: *atenção*\n- Não sei dizer: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Sim, com uma regra clara para recusar contatos fora do perfil",
+          "level": "sólido",
+          "source_markdown": "- Sim, com uma regra clara para recusar contatos fora do perfil: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Atendo dentro de um escopo definido e recuso o que está fora",
+          "level": "sólido",
+          "source_markdown": "- Atendo dentro de um escopo definido e recuso o que está fora: *sólido*"
+        },
+        {
+          "position": 3,
+          "text": "Sim, mas decido caso a caso, sem critério",
+          "level": "atenção",
+          "source_markdown": "- Sim, mas decido caso a caso, sem critério: *atenção*"
+        },
+        {
+          "position": 4,
+          "text": "Não, atendo qualquer contato, sem recorte",
+          "level": "atenção",
+          "source_markdown": "- Não, atendo qualquer contato, sem recorte: *atenção*"
+        },
+        {
+          "position": 5,
+          "text": "Não sei dizer",
+          "level": "frágil",
+          "source_markdown": "- Não sei dizer: *frágil*"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q5B",
+          "purpose": "escopo esperado e texto de risco de público"
+        }
+      ],
+      "display_condition": null
+    },
+    {
+      "id": "Q9",
+      "category": "Oferta e clareza",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Quando um cliente pede proposta ou quer comprar, o que é combinado fica claro para os dois lados?",
+      "source_markdown": "**Q9 · operacional · peso 2.** Quando um cliente pede proposta ou quer comprar, o que é combinado fica claro para os dois lados?\n- Sim: a proposta tem escopo e preço claros, padrão ou sob medida: *sólido*\n- Costumo ter dúvidas sobre escopo ou preço, e elas aparecem com frequência: *atenção*\n- O combinado não fica registrado por escrito: *frágil*\n- Não sei dizer: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Sim: a proposta tem escopo e preço claros, padrão ou sob medida",
+          "level": "sólido",
+          "source_markdown": "- Sim: a proposta tem escopo e preço claros, padrão ou sob medida: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Costumo ter dúvidas sobre escopo ou preço, e elas aparecem com frequência",
+          "level": "atenção",
+          "source_markdown": "- Costumo ter dúvidas sobre escopo ou preço, e elas aparecem com frequência: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "O combinado não fica registrado por escrito",
+          "level": "frágil",
+          "source_markdown": "- O combinado não fica registrado por escrito: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não sei dizer",
+          "level": "frágil",
+          "source_markdown": "- Não sei dizer: *frágil*"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q10a",
+      "category": "Captação de demanda",
+      "layer": null,
+      "scored": false,
+      "weight": null,
+      "prompt": "Quantos clientes fecharam no período considerado?",
+      "source_markdown": "*Passo prévio, Q10a:* Quantos clientes fecharam no período considerado? (o período é de três meses; para ciclo longo, seis meses).",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "1 a 2",
+          "level": null
+        },
+        {
+          "position": 2,
+          "text": "3 a 4",
+          "level": null
+        },
+        {
+          "position": 3,
+          "text": "5 ou mais",
+          "level": null
+        },
+        {
+          "position": 4,
+          "text": "não sei",
+          "level": null
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null,
+      "precedes_question_id": "Q10"
+    },
+    {
+      "id": "Q10",
+      "category": "Captação de demanda",
+      "layer": "estrutural",
+      "scored": true,
+      "weight": 3,
+      "prompt": "Dos clientes que fecharam no período considerado, qual parte veio da origem que mais trouxe clientes?",
+      "source_markdown": "**Q10 · estrutural · peso 3.** Dos clientes que fecharam no período, qual parte veio da origem que mais trouxe clientes?\n\n*Passo prévio, Q10a:* quantos clientes fecharam no período? (1 a 2 · 3 a 4 · 5 ou mais · não sei)\n\n- Menos da metade: *sólido*\n- De metade a menos de 80%: *atenção*\n- 80% ou mais, inclusive quando todos vieram de uma origem só: *frágil*\n- Não sei de onde vieram: *frágil*\n\n*Regra de amostra:*\n- **Q10a em 1 a 2, ou em \"não sei\":** Q10 não pontua. A camada Captação estrutural fica sem leitura, e o resultado diz que não há dados suficientes para avaliar a origem.\n- **Q10a em 3 a 4:** o nível máximo é atenção. Frágil vira atenção, e sólido também vira atenção. O texto usa \"nas suas últimas [n] vendas\".\n- **Q10a em 5 ou mais:** critério completo.\n- **Indicações:** indicações de uma mesma pessoa ou empresa contam como uma origem. Isso é limitação declarada.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Menos da metade",
+          "level": "sólido",
+          "source_markdown": "- Menos da metade: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "De metade a menos de 80%",
+          "level": "atenção",
+          "source_markdown": "- De metade a menos de 80%: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "80% ou mais, inclusive quando todos vieram de uma origem só",
+          "level": "frágil",
+          "source_markdown": "- 80% ou mais, inclusive quando todos vieram de uma origem só: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não sei de onde vieram",
+          "level": "frágil",
+          "source_markdown": "- Não sei de onde vieram: *frágil*"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q10a",
+          "purpose": "amostra mínima e ajuste do nível"
+        },
+        {
+          "question_id": "Q3",
+          "purpose": "janela de seis meses no ciclo longo"
+        }
+      ],
+      "display_condition": null
+    },
+    {
+      "id": "Q11",
+      "category": "Captação de demanda",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Nos últimos seis meses, como foi o volume de contatos novos?",
+      "source_markdown": "**Q11 · operacional · peso 2.** Nos últimos seis meses, como foi o volume de contatos novos?\n- Estável ou crescente, sem quedas grandes: *sólido*\n- Oscilou bastante, com meses quase sem contatos: *atenção*\n- Caiu e não voltou ao nível anterior: *frágil*\n- Não acompanho esse volume: *frágil*\n- Reduzi de propósito, com critério definido e registrado, para priorizar capacidade, margem ou qualidade: *sólido*\n\n*Regra da redução deliberada:* a alternativa só é sólida se a decisão e o critério estiverem registrados. Se Q20 estiver frágil, a classificação da Q11 passa a atenção. Se Q20 estiver sólida ou em atenção, Q11 permanece sólida. Se Q20 não se aplicar e for removida pelo autoatendimento (Q4, quarta opção), Q11 permanece sólida; a ausência de Q20 não é tratada como fragilidade.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Estável ou crescente, sem quedas grandes",
+          "level": "sólido",
+          "source_markdown": "- Estável ou crescente, sem quedas grandes: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Oscilou bastante, com meses quase sem contatos",
+          "level": "atenção",
+          "source_markdown": "- Oscilou bastante, com meses quase sem contatos: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Caiu e não voltou ao nível anterior",
+          "level": "frágil",
+          "source_markdown": "- Caiu e não voltou ao nível anterior: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não acompanho esse volume",
+          "level": "frágil",
+          "source_markdown": "- Não acompanho esse volume: *frágil*"
+        },
+        {
+          "position": 5,
+          "text": "Reduzi de propósito, com critério definido e registrado, para priorizar capacidade, margem ou qualidade",
+          "level": "sólido",
+          "source_markdown": "- Reduzi de propósito, com critério definido e registrado, para priorizar capacidade, margem ou qualidade: *sólido*"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q20",
+          "purpose": "regra da redução deliberada: se Q20 estiver frágil, Q11 passa de sólida para atenção; se Q20 não se aplicar, a redução deliberada permanece sólida"
+        }
+      ],
+      "display_condition": null
+    },
+    {
+      "id": "Q12",
+      "category": "Captação de demanda",
+      "layer": "estrutural",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Como são planejadas as ações para atrair clientes (anúncios, conteúdo, parcerias, eventos, prospecção)?",
+      "source_markdown": "**Q12 · estrutural · peso 2.** Como são planejadas as ações para atrair clientes (anúncios, conteúdo, parcerias, eventos, prospecção)?\n- Ações planejadas para o período, com metas e acompanhamento: *sólido*\n- Ações definidas, mas sem metas claras: *atenção*\n- Não faço ações intencionais; a demanda aparece sozinha: *atenção*\n- Ações pontuais, quando sobra tempo ou dinheiro: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Ações planejadas para o período, com metas e acompanhamento",
+          "level": "sólido",
+          "source_markdown": "- Ações planejadas para o período, com metas e acompanhamento: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Ações definidas, mas sem metas claras",
+          "level": "atenção",
+          "source_markdown": "- Ações definidas, mas sem metas claras: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Não faço ações intencionais; a demanda aparece sozinha",
+          "level": "atenção",
+          "source_markdown": "- Não faço ações intencionais; a demanda aparece sozinha: *atenção*"
+        },
+        {
+          "position": 4,
+          "text": "Ações pontuais, quando sobra tempo ou dinheiro",
+          "level": "frágil",
+          "source_markdown": "- Ações pontuais, quando sobra tempo ou dinheiro: *frágil*"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q13",
+      "category": "Captação de demanda",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Quando sua principal fonte de contatos diminui, como você percebe e reage?",
+      "source_markdown": "**Q13 · operacional · peso 2.** Quando sua principal fonte de contatos diminui, como você percebe e reage?\n- Percebo rápido e já tenho alternativas testadas: *sólido*\n- Percebo, mas leva semanas para reagir: *atenção*\n- Só percebo quando a queda já pesa no caixa ou na agenda: *frágil*\n- Não acompanho a entrada de contatos, então não consigo identificar a queda: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Percebo rápido e já tenho alternativas testadas",
+          "level": "sólido",
+          "source_markdown": "- Percebo rápido e já tenho alternativas testadas: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Percebo, mas leva semanas para reagir",
+          "level": "atenção",
+          "source_markdown": "- Percebo, mas leva semanas para reagir: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Só percebo quando a queda já pesa no caixa ou na agenda",
+          "level": "frágil",
+          "source_markdown": "- Só percebo quando a queda já pesa no caixa ou na agenda: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não acompanho a entrada de contatos, então não consigo identificar a queda",
+          "level": "frágil",
+          "source_markdown": "- Não acompanho a entrada de contatos, então não consigo identificar a queda: *frágil*"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q14",
+      "category": "Presença digital (subcategoria de Captação; ativa se Q5 for a primeira ou a segunda opção)",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Quando alguém procura sua empresa no Google ou nas redes, o que encontra?",
+      "source_markdown": "**Q14 · operacional · peso 2.** Quando alguém procura sua empresa no Google ou nas redes, o que encontra?\n- Informações atualizadas: o que você faz, como contratar ou comprar e um caminho para falar com você: *sólido*\n- Informações, mas incompletas ou desatualizadas: *atenção*\n- Pouco material, sem deixar claro o que você faz: *frágil*\n- Não sei o que aparece: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Informações atualizadas: o que você faz, como contratar ou comprar e um caminho para falar com você",
+          "level": "sólido",
+          "source_markdown": "- Informações atualizadas: o que você faz, como contratar ou comprar e um caminho para falar com você: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Informações, mas incompletas ou desatualizadas",
+          "level": "atenção",
+          "source_markdown": "- Informações, mas incompletas ou desatualizadas: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Pouco material, sem deixar claro o que você faz",
+          "level": "frágil",
+          "source_markdown": "- Pouco material, sem deixar claro o que você faz: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não sei o que aparece",
+          "level": "frágil",
+          "source_markdown": "- Não sei o que aparece: *frágil*"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q5",
+          "purpose": "ativação do módulo"
+        }
+      ],
+      "display_condition": {
+        "question_id": "Q5",
+        "operator": "in",
+        "alternative_positions": [
+          1,
+          2
+        ],
+        "source": "Presença digital (subcategoria de Captação; ativa se Q5 for a primeira ou a segunda opção)"
+      }
+    },
+    {
+      "id": "Q15",
+      "category": "Presença digital (subcategoria de Captação; ativa se Q5 for a primeira ou a segunda opção)",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Em quais canais em que sua empresa aparece há um caminho para falar com você?",
+      "source_markdown": "**Q15 · operacional · peso 2.** Em quais canais em que sua empresa aparece há um caminho para falar com você?\n- Todos os canais levam ao mesmo contato principal, claro e visível: *sólido*\n- Na maioria dos canais há um caminho de contato, mas não em todos: *atenção*\n- Em alguns canais; nos demais, o cliente precisa procurar: *frágil*\n- Não sei quais canais têm contato: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Todos os canais levam ao mesmo contato principal, claro e visível",
+          "level": "sólido",
+          "source_markdown": "- Todos os canais levam ao mesmo contato principal, claro e visível: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Na maioria dos canais há um caminho de contato, mas não em todos",
+          "level": "atenção",
+          "source_markdown": "- Na maioria dos canais há um caminho de contato, mas não em todos: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Em alguns canais; nos demais, o cliente precisa procurar",
+          "level": "frágil",
+          "source_markdown": "- Em alguns canais; nos demais, o cliente precisa procurar: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não sei quais canais têm contato",
+          "level": "frágil",
+          "source_markdown": "- Não sei quais canais têm contato: *frágil*"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q5",
+          "purpose": "ativação do módulo"
+        }
+      ],
+      "display_condition": {
+        "question_id": "Q5",
+        "operator": "in",
+        "alternative_positions": [
+          1,
+          2
+        ],
+        "source": "Presença digital (subcategoria de Captação; ativa se Q5 for a primeira ou a segunda opção)"
+      }
+    },
+    {
+      "id": "Q16",
+      "category": "Conversão e relacionamento",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 3,
+      "prompt": "Nos últimos três meses, em quanto tempo você costuma responder a um contato novo?",
+      "source_markdown": "**Q16 · operacional · peso 3.** Nos últimos três meses, em quanto tempo você costuma responder a um contato novo?\n\nA leitura depende do ciclo (Q3):\n\n| Resposta | Ciclo curto | Ciclo médio ou longo |\n|---|---|---|\n| No mesmo dia útil, em poucas horas | sólido | sólido |\n| Em até dois dias úteis | atenção | sólido |\n| De três dias úteis a uma semana | frágil | atenção |\n| Mais de uma semana, ou quando sobra tempo | frágil | frágil |\n| Não acompanho esse tempo | frágil | atenção |",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "No mesmo dia útil, em poucas horas",
+          "level": null,
+          "levels_by_cycle": {
+            "curto": "sólido",
+            "médio": "sólido",
+            "longo": "sólido"
+          },
+          "source_markdown": "| No mesmo dia útil, em poucas horas | sólido | sólido |"
+        },
+        {
+          "position": 2,
+          "text": "Em até dois dias úteis",
+          "level": null,
+          "levels_by_cycle": {
+            "curto": "atenção",
+            "médio": "sólido",
+            "longo": "sólido"
+          },
+          "source_markdown": "| Em até dois dias úteis | atenção | sólido |"
+        },
+        {
+          "position": 3,
+          "text": "De três dias úteis a uma semana",
+          "level": null,
+          "levels_by_cycle": {
+            "curto": "frágil",
+            "médio": "atenção",
+            "longo": "atenção"
+          },
+          "source_markdown": "| De três dias úteis a uma semana | frágil | atenção |"
+        },
+        {
+          "position": 4,
+          "text": "Mais de uma semana, ou quando sobra tempo",
+          "level": null,
+          "levels_by_cycle": {
+            "curto": "frágil",
+            "médio": "frágil",
+            "longo": "frágil"
+          },
+          "source_markdown": "| Mais de uma semana, ou quando sobra tempo | frágil | frágil |"
+        },
+        {
+          "position": 5,
+          "text": "Não acompanho esse tempo",
+          "level": null,
+          "levels_by_cycle": {
+            "curto": "frágil",
+            "médio": "atenção",
+            "longo": "atenção"
+          },
+          "source_markdown": "| Não acompanho esse tempo | frágil | atenção |"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q4",
+          "purpose": "aplicabilidade"
+        },
+        {
+          "question_id": "Q3",
+          "purpose": "classificação por ciclo"
+        }
+      ],
+      "display_condition": {
+        "question_id": "Q4",
+        "operator": "not_equal",
+        "alternative_position": 4,
+        "source": "Q4 = quarta opção: Q16 e Q20 não se aplicam."
+      },
+      "evidence_variants": {
+        "1": "Você costuma responder no mesmo dia útil, em poucas horas.",
+        "2_short": "Você costuma responder em até dois dias úteis; para o ciclo curto, esse prazo foi classificado como atenção.",
+        "2_medium_long": "Você costuma responder em até dois dias úteis; para o ciclo médio ou longo, esse prazo foi classificado como sólido.",
+        "3_short": "Você costuma responder de três dias úteis a uma semana; para o ciclo curto, esse prazo foi classificado como frágil.",
+        "3_medium_long": "Você costuma responder de três dias úteis a uma semana; para o ciclo médio ou longo, esse prazo foi classificado como atenção.",
+        "4": "Você costuma responder depois de mais de uma semana ou quando sobra tempo.",
+        "5_short": "Você não acompanha o tempo de primeiro retorno; em um ciclo curto, essa falta de acompanhamento foi classificada como frágil.",
+        "5_medium_long": "Você não acompanha o tempo de primeiro retorno; em um ciclo médio ou longo, essa falta de acompanhamento foi classificada como atenção."
+      }
+    },
+    {
+      "id": "Q17",
+      "category": "Conversão e relacionamento",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Existe um caminho com etapas-chave definidas, do primeiro contato até o fechamento?",
+      "source_markdown": "**Q17 · operacional · peso 2.** Existe um caminho com etapas-chave definidas, do primeiro contato até o fechamento?\n- Sim, há etapas-chave definidas, e o caminho pode variar conforme o caso: *sólido*\n- Há etapas, mas as etapas-chave nem sempre são seguidas: *atenção*\n- Não há etapas-chave: cada venda acontece de um jeito: *frágil*\n- Não sei dizer: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Sim, há etapas-chave definidas, e o caminho pode variar conforme o caso",
+          "level": "sólido",
+          "source_markdown": "- Sim, há etapas-chave definidas, e o caminho pode variar conforme o caso: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Há etapas, mas as etapas-chave nem sempre são seguidas",
+          "level": "atenção",
+          "source_markdown": "- Há etapas, mas as etapas-chave nem sempre são seguidas: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Não há etapas-chave: cada venda acontece de um jeito",
+          "level": "frágil",
+          "source_markdown": "- Não há etapas-chave: cada venda acontece de um jeito: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não sei dizer",
+          "level": "frágil",
+          "source_markdown": "- Não sei dizer: *frágil*"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q18",
+      "category": "Conversão e relacionamento",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 3,
+      "prompt": "Nos últimos três meses, o que acontece com os interessados, propostas ou compras que não se concluíram?",
+      "source_markdown": "**Q18 · operacional · peso 3.** Nos últimos três meses, o que acontece com os interessados, propostas ou compras que não se concluíram?\n- Têm um acompanhamento definido, com data ou gatilho de retorno: *sólido*\n- Acompanho alguns, mas sem critério: *atenção*\n- Não acompanho: o contato ou a compra se perde: *frágil*\n- Não sei quantos ficaram sem retorno: *frágil*\n\n*Substitui a antiga Q18-A.* Cobre conversas, propostas e carrinhos, para que a mesma pergunta sirva a modelos com e sem atendimento humano.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Têm um acompanhamento definido, com data ou gatilho de retorno",
+          "level": "sólido",
+          "source_markdown": "- Têm um acompanhamento definido, com data ou gatilho de retorno: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Acompanho alguns, mas sem critério",
+          "level": "atenção",
+          "source_markdown": "- Acompanho alguns, mas sem critério: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Não acompanho: o contato ou a compra se perde",
+          "level": "frágil",
+          "source_markdown": "- Não acompanho: o contato ou a compra se perde: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não sei quantos ficaram sem retorno",
+          "level": "frágil",
+          "source_markdown": "- Não sei quantos ficaram sem retorno: *frágil*"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q4",
+          "purpose": "variante para compra sem atendimento humano"
+        }
+      ],
+      "display_condition": null
+    },
+    {
+      "id": "Q19",
+      "category": "Conversão e relacionamento",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 3,
+      "prompt": "Quando uma venda ou proposta não se concretiza, você sabe o motivo?",
+      "source_markdown": "**Q19 · operacional · peso 3.** Quando uma venda ou proposta não se concretiza, você sabe o motivo?\n- Sim, registro o motivo e reviso os casos: *sólido*\n- Sei o motivo na maioria das vezes, mas não registro: *atenção*\n- Descubro só quando o cliente comenta: *frágil*\n- Não tenho como saber: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Sim, registro o motivo e reviso os casos",
+          "level": "sólido",
+          "source_markdown": "- Sim, registro o motivo e reviso os casos: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Sei o motivo na maioria das vezes, mas não registro",
+          "level": "atenção",
+          "source_markdown": "- Sei o motivo na maioria das vezes, mas não registro: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Descubro só quando o cliente comenta",
+          "level": "frágil",
+          "source_markdown": "- Descubro só quando o cliente comenta: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não tenho como saber",
+          "level": "frágil",
+          "source_markdown": "- Não tenho como saber: *frágil*"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q20",
+      "category": "Conversão e relacionamento",
+      "layer": "operacional",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Antes de montar uma proposta, você verifica se o pedido está dentro do que você atende?",
+      "source_markdown": "**Q20 · operacional · peso 2.** Antes de montar uma proposta, você verifica se o pedido está dentro do que você atende?\n- Sim, sempre, com critérios definidos para aceitar ou recusar: *sólido*\n- Em cotações, acompanho as propostas enviadas e o motivo de cada perda: *sólido*\n- Atendo todos os pedidos da mesma forma: *atenção*\n- Raramente verifico, e acabo montando proposta para pedidos que não cabem: *frágil*\n- Não tenho esse critério: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Sim, sempre, com critérios definidos para aceitar ou recusar",
+          "level": "sólido",
+          "source_markdown": "- Sim, sempre, com critérios definidos para aceitar ou recusar: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Em cotações, acompanho as propostas enviadas e o motivo de cada perda",
+          "level": "sólido",
+          "source_markdown": "- Em cotações, acompanho as propostas enviadas e o motivo de cada perda: *sólido*"
+        },
+        {
+          "position": 3,
+          "text": "Atendo todos os pedidos da mesma forma",
+          "level": "atenção",
+          "source_markdown": "- Atendo todos os pedidos da mesma forma: *atenção*"
+        },
+        {
+          "position": 4,
+          "text": "Raramente verifico, e acabo montando proposta para pedidos que não cabem",
+          "level": "frágil",
+          "source_markdown": "- Raramente verifico, e acabo montando proposta para pedidos que não cabem: *frágil*"
+        },
+        {
+          "position": 5,
+          "text": "Não tenho esse critério",
+          "level": "frágil",
+          "source_markdown": "- Não tenho esse critério: *frágil*"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q4",
+          "purpose": "aplicabilidade"
+        }
+      ],
+      "display_condition": {
+        "question_id": "Q4",
+        "operator": "not_equal",
+        "alternative_position": 4,
+        "source": "Q4 = quarta opção: Q16 e Q20 não se aplicam."
+      }
+    },
+    {
+      "id": "Q21",
+      "category": "Gestão e mensuração (todas estruturais)",
+      "layer": "estrutural",
+      "scored": true,
+      "weight": 3,
+      "prompt": "Você sabe quanto custa, em média, conquistar um cliente novo, incluindo o tempo de quem prospecta e faz propostas?",
+      "source_markdown": "**Q21 · estrutural · peso 3.** Você sabe quanto custa, em média, conquistar um cliente novo, incluindo o tempo de quem prospecta e faz propostas?\n- Sim, calculo com base em registros de gastos e de tempo: *sólido*\n- Tenho uma estimativa aproximada, sem cálculo: *atenção*\n- Sei quanto gasto em captação, mas não considero o tempo nem relaciono com os clientes: *atenção*\n- Não sei: *frágil*\n\n*Uso:* a pontuação mede se a empresa conhece o custo, não se o custo é alto. A leitura do valor depende do ticket (Q2) e fica no texto. Quem não tem gasto direto de captação calcula pelo tempo, e a opção de estimativa cobre esse caso.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Sim, calculo com base em registros de gastos e de tempo",
+          "level": "sólido",
+          "source_markdown": "- Sim, calculo com base em registros de gastos e de tempo: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Tenho uma estimativa aproximada, sem cálculo",
+          "level": "atenção",
+          "source_markdown": "- Tenho uma estimativa aproximada, sem cálculo: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Sei quanto gasto em captação, mas não considero o tempo nem relaciono com os clientes",
+          "level": "atenção",
+          "source_markdown": "- Sei quanto gasto em captação, mas não considero o tempo nem relaciono com os clientes: *atenção*"
+        },
+        {
+          "position": 4,
+          "text": "Não sei",
+          "level": "frágil",
+          "source_markdown": "- Não sei: *frágil*"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q2",
+          "purpose": "interpretação textual do custo, não da pontuação"
+        }
+      ],
+      "display_condition": null
+    },
+    {
+      "id": "Q22a",
+      "category": "Gestão e mensuração (todas estruturais)",
+      "layer": null,
+      "scored": false,
+      "weight": null,
+      "prompt": "quantos contatos novos chegam por mês, em média?",
+      "source_markdown": "*Passo prévio, Q22a:* quantos contatos novos chegam por mês, em média? (até 20 · mais de 20 · não sei)",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "até 20",
+          "level": null
+        },
+        {
+          "position": 2,
+          "text": "mais de 20",
+          "level": null
+        },
+        {
+          "position": 3,
+          "text": "não sei",
+          "level": null
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null,
+      "precedes_question_id": "Q22"
+    },
+    {
+      "id": "Q22",
+      "category": "Gestão e mensuração (todas estruturais)",
+      "layer": "estrutural",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Com que frequência você analisa os números de captação e vendas?",
+      "source_markdown": "**Q22 · estrutural · peso 2.** Com que frequência você analisa os números de captação e vendas?\n- Semanalmente ou mais: *sólido*\n- Mensalmente: *sólido* se o volume for baixo (Q22a) ou o ciclo for longo (Q3); *atenção* nos demais casos\n- Só quando algo muda ou aparece um problema: *frágil*\n- Raramente ou nunca: *frágil*\n\n*Passo prévio, Q22a:* quantos contatos novos chegam por mês, em média? (até 20 · mais de 20 · não sei)\n\n*Limite de volume baixo:* até 20 contatos por mês. **(hipótese a validar)** Com \"não sei\", a regra usa apenas o ciclo.",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Semanalmente ou mais",
+          "level": "sólido",
+          "level_condition_source": "sólido*",
+          "source_markdown": "- Semanalmente ou mais: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Mensalmente",
+          "level": null,
+          "level_condition_source": "sólido* se o volume for baixo (Q22a) ou o ciclo for longo (Q3); *atenção* nos demais casos",
+          "source_markdown": "- Mensalmente: *sólido* se o volume for baixo (Q22a) ou o ciclo for longo (Q3); *atenção* nos demais casos",
+          "levels_when": {
+            "sólido": {
+              "any": [
+                {
+                  "question_id": "Q22a",
+                  "alternative_position": 1
+                },
+                {
+                  "question_id": "Q3",
+                  "alternative_position": 3
+                }
+              ]
+            },
+            "atenção": "nos demais casos"
+          },
+          "validation_status": "limite de volume baixo é hipótese a validar"
+        },
+        {
+          "position": 3,
+          "text": "Só quando algo muda ou aparece um problema",
+          "level": "frágil",
+          "level_condition_source": "frágil*",
+          "source_markdown": "- Só quando algo muda ou aparece um problema: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Raramente ou nunca",
+          "level": "frágil",
+          "level_condition_source": "frágil*",
+          "source_markdown": "- Raramente ou nunca: *frágil*"
+        }
+      ],
+      "dependencies": [
+        {
+          "question_id": "Q22a",
+          "purpose": "volume baixo; hipótese a validar"
+        },
+        {
+          "question_id": "Q3",
+          "purpose": "frequência por ciclo"
+        }
+      ],
+      "display_condition": null
+    },
+    {
+      "id": "Q23",
+      "category": "Gestão e mensuração (todas estruturais)",
+      "layer": "estrutural",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Se alguém pedisse agora os números do último mês (contatos, origens e vendas), você conseguiria responder sem montar nada na hora?",
+      "source_markdown": "**Q23 · estrutural · peso 2.** Se alguém pedisse agora os números do último mês (contatos, origens e vendas), você conseguiria responder sem montar nada na hora?\n- Sim, com registro pronto: *sólido*\n- Sim, mas preciso juntar informações de mais de um lugar: *atenção*\n- Só em parte, com estimativas: *frágil*\n- Não consigo responder: *frágil*",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Sim, com registro pronto",
+          "level": "sólido",
+          "source_markdown": "- Sim, com registro pronto: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Sim, mas preciso juntar informações de mais de um lugar",
+          "level": "atenção",
+          "source_markdown": "- Sim, mas preciso juntar informações de mais de um lugar: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Só em parte, com estimativas",
+          "level": "frágil",
+          "source_markdown": "- Só em parte, com estimativas: *frágil*"
+        },
+        {
+          "position": 4,
+          "text": "Não consigo responder",
+          "level": "frágil",
+          "source_markdown": "- Não consigo responder: *frágil*"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    },
+    {
+      "id": "Q24",
+      "category": "Gestão e mensuração (todas estruturais)",
+      "layer": "estrutural",
+      "scored": true,
+      "weight": 2,
+      "prompt": "Quando um canal ou uma ação para de dar resultado, o que você faz?",
+      "source_markdown": "**Q24 · estrutural · peso 2.** Quando um canal ou uma ação para de dar resultado, o que você faz?\n- Tenho um critério definido, com prazo e número, e aplico: *sólido*\n- Tenho um critério, mas nem sempre aplico: *atenção*\n- Não testo canais novos, mas revejo os atuais: *atenção*\n- Decido pelo que sinto naquele momento: *frágil*\n- Não reviso os atuais: *frágil*\n\n---",
+      "alternatives": [
+        {
+          "position": 1,
+          "text": "Tenho um critério definido, com prazo e número, e aplico",
+          "level": "sólido",
+          "source_markdown": "- Tenho um critério definido, com prazo e número, e aplico: *sólido*"
+        },
+        {
+          "position": 2,
+          "text": "Tenho um critério, mas nem sempre aplico",
+          "level": "atenção",
+          "source_markdown": "- Tenho um critério, mas nem sempre aplico: *atenção*"
+        },
+        {
+          "position": 3,
+          "text": "Não testo canais novos, mas revejo os atuais",
+          "level": "atenção",
+          "source_markdown": "- Não testo canais novos, mas revejo os atuais: *atenção*"
+        },
+        {
+          "position": 4,
+          "text": "Decido pelo que sinto naquele momento",
+          "level": "frágil",
+          "source_markdown": "- Decido pelo que sinto naquele momento: *frágil*"
+        },
+        {
+          "position": 5,
+          "text": "Não reviso os atuais",
+          "level": "frágil",
+          "source_markdown": "- Não reviso os atuais: *frágil*"
+        }
+      ],
+      "dependencies": [],
+      "display_condition": null
+    }
+  ],
+  "profile_uses": [
+    {
+      "question_id": "Q1",
+      "source": "tom dos textos e tipo de público.",
+      "target": "frase introdutória do relatório; três variantes fechadas em rules.profile_personalization"
+    },
+    {
+      "question_id": "Q2",
+      "target_question_ids": [
+        "Q21"
+      ],
+      "source": "interpretação do custo em Q21. Se a resposta for \"varia tanto\", a leitura do custo é feita venda a venda. As faixas são provisórias e serão calibradas na validação."
+    },
+    {
+      "question_id": "Q3",
+      "target_question_ids": [
+        "Q10",
+        "Q16",
+        "Q22"
+      ],
+      "source": "janela de Q10 (seis meses no ciclo longo) e leitura de Q16 e Q22."
+    },
+    {
+      "question_id": "Q4",
+      "target_question_ids": [
+        "Q16",
+        "Q20"
+      ],
+      "source": "a quarta opção remove Q16 e Q20 do fluxo."
+    },
+    {
+      "question_id": "Q5",
+      "target_question_ids": [
+        "Q14",
+        "Q15"
+      ],
+      "source": "ativa o módulo de presença digital (Q14 e Q15) nas duas primeiras opções."
+    },
+    {
+      "question_id": "Q5B",
+      "target_question_ids": [
+        "Q8"
+      ],
+      "source": "escopo esperado para Q8 e texto de risco de público."
+    }
+  ],
+  "counting_convention": {
+    "main_questions_total": 25,
+    "main_question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q21",
+      "Q22",
+      "Q23",
+      "Q24",
+      "Q5B"
+    ],
+    "auxiliary_question_total": 2,
+    "auxiliary_question_ids": [
+      "Q10a",
+      "Q22a"
+    ],
+    "unique_identifier_total": 27,
+    "definition": "Para comunicação, o instrumento tem 25 itens principais (Q1–Q24 e Q5B) e duas perguntas auxiliares condicionais de contagem (Q10a e Q22a). A estrutura técnica usa 27 IDs. A interface deve calcular o progresso pela quantidade de etapas efetivamente exibidas após o roteamento; não fixar o denominador em 25 nem em 27 antes das respostas condicionais."
+  },
+  "flow_count_policy": {
+    "main_items": 25,
+    "conditional_auxiliary_items": [
+      "Q10a",
+      "Q22a"
+    ],
+    "maximum_technical_prompts": 27,
+    "progress": "calcular total de etapas visíveis a partir do roteamento atual; atualizar quando Q5, Q4 e Q10a definirem perguntas que serão omitidas; não usar um contador fixo."
+  }
+}

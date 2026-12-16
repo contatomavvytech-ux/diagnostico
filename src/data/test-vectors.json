@@ -1,0 +1,1420 @@
+{
+  "version": "1.0",
+  "answer_position_convention": "1-based",
+  "cases": [
+    {
+      "id": "T1",
+      "description": "Q13 frágil sem gargalo; deve usar frase frágil específica.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "primary_bottleneck": null,
+        "today_label": "atenção",
+        "today_question_id": "Q13",
+        "today_text_id": "7.4B.row.5"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T2",
+      "description": "Q10 não sei com cinco ou mais fechamentos; risco de origem desconhecida.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 4,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_risk_question_ids": [
+          "Q10"
+        ],
+        "structural_risk_text_id": "7.3.block.5"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T3",
+      "description": "Q10 com três ou quatro fechamentos e concentração de 80% ou mais; teto apenas em Q10.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 2,
+        "Q10": 3,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q10": "atenção"
+        },
+        "structural_risk_question_ids": []
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T4",
+      "description": "Q21 atenção, Q22 e Q23 frágeis; Gestão frágil por índice (61,11%).",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 2,
+        "Q22a": 1,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 1
+      },
+      "expected": {
+        "layer_levels": {
+          "Gestão": "frágil"
+        },
+        "structural_risk_category": "Gestão"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T5",
+      "description": "Autoatendimento remove Q16 e Q20; Conversão mantém três perguntas pontuadas.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 4,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "not_applicable_question_ids": [
+          "Q16",
+          "Q20"
+        ],
+        "conversion_scored_count": 3
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T6",
+      "description": "Q9 frágil sozinha torna Oferta operacional frágil.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 3,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "primary_bottleneck": "Oferta",
+        "primary_question_id": "Q9"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T7",
+      "description": "Sem gargalo, com atenção operacional; Hoje recebe rótulo atenção.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 2,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "primary_bottleneck": null,
+        "today_label": "atenção",
+        "today_question_id": "Q11"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T8",
+      "description": "Somente atenção, sem risco; passo 3 usa fallback de manter o que funciona.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 2,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_risk_categories": [],
+        "step_3": "Mantenha o que está funcionando e repita esta revisão em 30 dias."
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T9",
+      "description": "Q23 não consigo responder com Q21 sólido; gera aviso de consistência.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 4,
+        "Q24": 1
+      },
+      "expected": {
+        "consistency_warning_ids": [
+          "7.7.item.2"
+        ]
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T10",
+      "description": "Q14 e Q15 frágeis com Oferta e Captação sólidas; Presença é gargalo.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 1,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1,
+        "Q14": 3,
+        "Q15": 3
+      },
+      "expected": {
+        "primary_bottleneck": "Presença digital"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T11a",
+      "description": "Redução deliberada Q11, Q20 frágil; Q11 vira atenção.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 5,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 4,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q11": "atenção"
+        },
+        "today_question_id": "Q11",
+        "today_text_id": "7.4.row.26"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T11b",
+      "description": "Redução deliberada Q11, Q20 sólido; Q11 permanece sólida.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 5,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q11": "sólido"
+        }
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T11c",
+      "description": "Redução deliberada Q11 em autoatendimento; Q20 não aplicável e Q11 permanece sólida.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 4,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 5,
+        "Q12": 1,
+        "Q13": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q11": "sólido"
+        },
+        "not_applicable_question_ids": [
+          "Q16",
+          "Q20"
+        ]
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T12",
+      "description": "Conversão frágil por índice; Q17 é a primeira resposta frágil elegível e Q20 fica secundária.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 1,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 2,
+        "Q17": 3,
+        "Q18": 2,
+        "Q19": 2,
+        "Q20": 4,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "primary_bottleneck": "Conversão",
+        "primary_question_id": "Q17",
+        "secondary_question_ids": [
+          "Q20"
+        ]
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T13",
+      "description": "Q10a=3-4 limita Q10 a atenção; Q12 frágil cria risco independente atribuído a Q12.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 2,
+        "Q10": 3,
+        "Q11": 1,
+        "Q12": 4,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q10": "atenção",
+          "Q12": "frágil"
+        },
+        "structural_risk_question_ids": [
+          "Q12"
+        ]
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T14a",
+      "description": "Q16 três dias a uma semana em ciclo curto é frágil.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 1,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 3,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q16": "frágil"
+        }
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T14b",
+      "description": "Q16 três dias a uma semana em ciclo médio é atenção.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 3,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q16": "atenção"
+        }
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T15a",
+      "description": "Q7 sem avaliação não deve afirmar que os contatos não entendem.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 4,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "evidence_contains": "Você não tem como avaliar"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T15b",
+      "description": "Q23 estimativas e ausência de dados devem produzir evidências distintas.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 3,
+        "Q24": 1
+      },
+      "expected": {
+        "evidence_contains": "estimativas"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T15c",
+      "description": "Q24 não revisa não deve afirmar decisão por sentimento.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 5
+      },
+      "expected": {
+        "evidence_contains": "não revisa"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T16",
+      "description": "Q10a 1-2 deixa Q10 sem leitura e Captação estrutural sem leitura.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q10": null
+        },
+        "structural_layer_levels": {
+          "Captação": "sem leitura"
+        },
+        "missing_data": [
+          "Q10"
+        ]
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T17",
+      "description": "Q22 mensal com volume baixo é sólido.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 2,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q22": "sólido"
+        }
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T18",
+      "description": "Q22 mensal com volume desconhecido e ciclo médio é atenção.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 3,
+        "Q22": 2,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q22": "atenção"
+        }
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T19",
+      "description": "Q22 mensal com ciclo longo é sólido mesmo com volume desconhecido.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 3,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 3,
+        "Q22": 2,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q22": "sólido"
+        }
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T20",
+      "description": "Q5 terceira opção remove presença; não deve classificar como sem leitura.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "operational_layer_levels": {
+          "Presença digital": "não aplicável"
+        }
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T21",
+      "description": "Empate de prioridade entre três riscos: somente os dois primeiros são exibidos; desempate por índice e ordem fixa.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 4,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 3,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 4,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_risk_categories": [
+          "Oferta",
+          "Captação"
+        ]
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T22",
+      "description": "Uma atenção estrutural distinta pode aparecer mesmo na categoria que já tem risco, sem repetir a pergunta do risco.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 4,
+        "Q7": 1,
+        "Q8": 3,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_risk_question_ids": [
+          "Q6"
+        ],
+        "structural_attention_question_id": "Q8"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T23",
+      "description": "A pergunta exibida em Hoje como atenção não pode reaparecer em Outros pontos de atenção.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 2,
+        "Q12": 1,
+        "Q13": 1,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "today_question_id": "Q11",
+        "other_attention_excludes": [
+          "Q11"
+        ]
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T24",
+      "description": "Camada frágil a jusante é apresentada como sintoma do gargalo anterior.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 3,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 3,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "primary_bottleneck": "Oferta",
+        "symptom_layers": [
+          "Captação"
+        ]
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T25",
+      "description": "Q6 em “não sei” usa o bloco de risco de falta de informação, não o bloco de escolha pelo preço.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 5,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_risk_question_ids": [
+          "Q6"
+        ],
+        "structural_risk_text_id": "7.3.block.2"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T26",
+      "description": "Q6 em atenção por motivos diferentes seleciona a frase correta.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 2,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_attention_text_id": "7.4.row.1"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T27",
+      "description": "Q8 em atenção por atender qualquer contato seleciona a frase específica.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 4,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_attention_text_id": "7.4.row.5"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T28",
+      "description": "Q12 sem ações intencionais seleciona a frase de atenção correspondente.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 3,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_attention_text_id": "7.4.row.10"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T29",
+      "description": "Q24 com critério nem sempre aplicado seleciona a frase correta.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 2
+      },
+      "expected": {
+        "structural_attention_text_id": "7.4.row.25"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T30",
+      "description": "Q21 sabe quanto gasta mas não inclui tempo: frase estrutural de atenção específica.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 3,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 3,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_attention_text_id": "7.4.row.21"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T31",
+      "description": "Q10 com três a quatro fechamentos e origem desconhecida recebe frase de amostra, não risco.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 2,
+        "Q10": 4,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_attention_text_id": "7.4.row.7",
+        "structural_risk_categories": []
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T32",
+      "description": "Q10 sem leitura: Q12 isolada não deve aparecer como risco ou atenção estrutural categórica.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 1,
+        "Q11": 1,
+        "Q12": 4,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "structural_layer_levels": {
+          "Captação": "sem leitura"
+        },
+        "structural_risk_categories": [],
+        "structural_attention_absent": true
+      },
+      "synthetic": true
+    },
+    {
+      "id": "T33",
+      "description": "Q10a 3-4 com menos da metade: atenção por amostra, sem risco de concentração.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 1,
+        "Q5": 3,
+        "Q5B": 1,
+        "Q6": 1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 1,
+        "Q10a": 2,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1,
+        "Q13": 3,
+        "Q16": 1,
+        "Q17": 1,
+        "Q18": 1,
+        "Q19": 1,
+        "Q20": 1,
+        "Q21": 1,
+        "Q22a": 1,
+        "Q22": 1,
+        "Q23": 1,
+        "Q24": 1
+      },
+      "expected": {
+        "effective_levels": {
+          "Q10": "atenção"
+        },
+        "structural_risk_categories": [],
+        "structural_attention_text_id": "7.4.row.7"
+      },
+      "synthetic": true
+    }
+  ]
+}
